@@ -1,0 +1,24 @@
+{
+  "name":"counsel-on-the-run",
+  "version":"2.2.0",
+  "private":true,
+  "description":"纽约 CBD 律师跑酷：瓜皮警官、迎面车流、火车车顶与本地记录",
+  "author":"Counsel Games",
+  "type":"module",
+  "main":"desktop/main.cjs",
+  "scripts":{"start":"node server.mjs","test":"node --test tests.mjs urban.test.mjs engine.test.mjs desktop/records.test.cjs","desktop:dist":"node tools/build-desktop.mjs"},
+  "devDependencies":{"electron":"44.7.2","electron-builder":"26.0.12"},
+  "build":{
+    "appId":"com.cyr.manhattanCounselRun",
+    "productName":"曼哈顿律师跑酷",
+    "executableName":"CounselRun",
+    "asar":true,
+    "npmRebuild":false,
+    "afterPack":"desktop/after-pack.cjs",
+    "directories":{"output":"发布包/Windows","buildResources":"desktop/build"},
+    "files":["dist/**/*","desktop/main.cjs","desktop/preload.cjs","desktop/record-store.cjs","desktop/smoke.cjs","desktop/build/**/*","package.json"],
+    "win":{"icon":"desktop/build/icon.ico","signAndEditExecutable":false,"requestedExecutionLevel":"asInvoker","target":[{"target":"nsis","arch":["x64"]},{"target":"portable","arch":["x64"]}]},
+    "nsis":{"artifactName":"曼哈顿律师跑酷-${version}-${arch}-安装包.${ext}","oneClick":false,"perMachine":false,"allowElevation":false,"allowToChangeInstallationDirectory":true,"createDesktopShortcut":true,"createStartMenuShortcut":true,"shortcutName":"曼哈顿律师跑酷","installerLanguages":["zh_CN"],"language":"2052","deleteAppDataOnUninstall":false},
+    "portable":{"artifactName":"曼哈顿律师跑酷-${version}-${arch}-免安装版.${ext}"}
+  }
+}

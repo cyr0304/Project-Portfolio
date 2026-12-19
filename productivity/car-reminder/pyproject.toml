@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "car-care-reminder"
+version = "1.0.1"
+description = "汽车美容周期施工本地提醒工具"
+requires-python = ">=3.11"
+dependencies = ["openpyxl==3.1.5", "xlrd==2.0.2", "tzdata>=2025.2"]
+
+[project.scripts]
+car-care-reminder = "car_care_reminder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"

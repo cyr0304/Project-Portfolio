@@ -1,0 +1,13 @@
+/* Codex Prism · GPL-3.0-only. Limit the sweep to a single short pass. */
+.cp-task-flow {
+  position:absolute!important;top:0;left:0;z-index:16;display:block!important;
+  width:100%!important;height:100%!important;pointer-events:none!important;
+  fill:none;stroke:var(--cp-tint);stroke-linecap:round;stroke-width:1.9;opacity:0;
+  overflow:visible;user-select:none;
+  & rect:first-child {stroke-dasharray:115 885;stroke-width:3.5;opacity:.5;filter:blur(2px)}
+  & rect:nth-child(2) {stroke-dasharray:0 12 85 903;opacity:.48}
+  & rect:nth-child(3) {stroke-dasharray:0 51 49 900}
+  & rect:last-child {stroke-dasharray:0 88 13 899;stroke-width:2.3;stroke:color-mix(in srgb,var(--cp-tint) 30%,white)}
+  &[data-finish="true"] {stroke:#86d9b0}
+  &[data-finish="true"] rect:last-child {stroke:#bef9d6}
+}

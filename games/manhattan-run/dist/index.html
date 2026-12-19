@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'"><meta name="theme-color" content="#202b27"><title>曼哈顿律师跑酷 · Counsel on the Run</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="app">
+  <canvas id="world" aria-label="纽约街道三维跑酷游戏"></canvas>
+  <div class="vignette"></div>
+  <header><a id="home" class="brand" href="index.html" aria-label="游戏首页"><span class="brand-icon">↗</span><span>COUNSEL<span class="brand-small">ON THE RUN</span></span></a><div class="location"><span class="live-dot"></span> NEW YORK CITY <span class="location-sub"> / FINANCIAL DISTRICT</span></div><div class="tools"><button id="records" hidden class="icon-btn" aria-label="本地游玩记录" title="本地游玩记录">▥</button><button id="help" class="icon-btn" aria-label="操作说明" title="操作说明">?</button><button id="sound" class="icon-btn" aria-label="开启音效" title="开启音效">♪<i id="mute-mark"></i></button><button id="pause" class="icon-btn" aria-label="暂停游戏" title="暂停 P">Ⅱ</button></div></header>
+  <section id="intro" class="panel intro">
+    <div class="eyebrow"><span></span> CITY PURSUIT · V2.3</div>
+    <h1>下一站，<br><em>法庭见。</em></h1>
+    <p class="english-title">COUNSEL ON THE RUN</p>
+    <p class="intro-copy">瓜皮警官来了！跃上火车，闪过迎面车流。<br>穿越纽约街头与云端，把追逐甩在身后。</p>
+    <div class="route-select" role="group" aria-label="选择起跑路线"><button data-mode="street" class="selected" aria-pressed="true">↝ 街头开跑</button><button data-mode="sky" aria-pressed="false">✦ 天空快线</button><button data-mode="rush" aria-pressed="false">▰ 高峰挑战</button></div>
+    <p id="mode-description">街道 → S 弯 → 云端飞行 → 车流高峰，无限循环。</p>
+    <button id="start" class="primary">开始奔跑 <span>↗</span></button>
+    <div class="best-intro">PERSONAL BEST <span id="intro-best">0000</span><small>m</small></div>
+    <div class="intro-controls"><span><kbd>←</kbd><kbd>→</kbd> 换道</span><span><kbd>↑</kbd> 跳跃</span><span><kbd>↓</kbd> 滑铲</span></div>
+    <div class="mobile-note">手机滑动屏幕也能操作</div>
+  </section>
+  <div id="hud" hidden><div class="stat-distance"><span>DISTANCE / 距离</span><strong id="distance">0000</strong><small>m</small><div id="hearts" aria-label="剩余 3 格生命">♥♥♥</div></div><div class="hud-right"><div class="stat"><span>▱</span><strong id="coins">0</strong><small>公文</small></div><div class="stat"><strong id="speed">0</strong><small>km/h</small></div><div class="score-line"><strong id="score">0</strong> 案件积分</div></div><div id="powers"><div class="power" id="shield-status"><b>◈</b><span>护盾 <small id="shield-time"></small></span><i></i></div><div class="power boost" id="boost-status"><b>ϟ</b><span>加速 <small id="boost-time"></small></span><i></i></div><div class="power magnet" id="magnet-status"><b>∩</b><span>磁铁 <small id="magnet-time"></small></span><i></i></div><div class="power flight" id="flight-status"><b>✦</b><span>纸翼 <small id="flight-time"></small></span><i></i></div></div></div>
+  <div id="adventure" hidden><div class="route-hud" role="group" aria-label="当前街区与路线进度"><div><span id="zone-name">华尔街 · S 弯街区</span><b id="level">LV.1</b></div><div class="route-track"><i id="route-progress"></i><span style="left:23%"></span><span style="left:31%"></span><span style="left:59%"></span><span style="left:67%"></span></div><small>STREET <span>SKYLINE</span> RUSH HOUR</small></div><div class="mission" role="group" aria-label="当前委托"><small id="mission-title">今日委托 1 / 4</small><div><span id="mission-name">收集 15 份公文</span><b id="mission-count">0/15</b></div><div class="mission-track"><i id="mission-progress"></i></div></div><div id="combo">收集公文，点亮连击</div></div>
+  <div id="context-hud"><div id="pursuit-hud" hidden role="status"><div><b>⚑ 追逐中</b><strong id="pursuit-gap">14 m</strong></div><span id="pursuit-label">瓜皮警官追逐中</span><div class="pursuit-track"><i id="pursuit-fill"></i></div></div><div id="flight-guide" hidden>✦ 飞行 <strong id="altitude">中空</strong><span>↑↓ 调高 · ←→ 换道</span></div><div id="roof-guide" hidden>↑ 火车车顶 · 公文双倍分 · 可跳回街道</div></div><div id="warning" role="status"></div>
+  <div id="toast" role="status"></div><div id="countdown"></div>
+  <div class="street-label"><span class="coordinate">40°42′22″N 74°00′30″W</span><strong>WALL ST <span>→</span></strong><span>MANHATTAN, NY · 08:45 AM</span></div>
+  <div class="bottom-bar"><span class="edition">THE CITY PURSUIT<span>03 / CATCH ME IF YOU CAN</span></span><div id="legend"><span><b class="legend-shield">◈</b> 护盾</span><span><b class="legend-boost">ϟ</b> 加速</span><span><b class="legend-magnet">✦</b> 飞行</span></div><span class="hint">上班路上，甩开瓜皮警官。</span></div>
+  <div id="touch-controls" hidden><button data-action="left" aria-label="左换道">←</button><button data-action="jump" aria-label="跳跃">↑</button><button data-action="slide" aria-label="滑铲">↓</button><button data-action="right" aria-label="右换道">→</button></div>
+  <div id="modal-backdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="eyebrow" id="modal-tag">TAKE A BREATH</div><h2 id="modal-title">稍作休庭</h2><div id="modal-body"></div><button id="modal-primary" class="primary">继续奔跑 <span>↗</span></button><button id="modal-secondary" class="secondary">回到首页</button></section></div>
+  <div id="loading"><span class="brand-icon">↗</span><p>正在准备曼哈顿街道…</p><small id="load-detail">整理领带，准备出发。</small></div>
+</main><script type="module" src="game.js"></script>
+</body></html>

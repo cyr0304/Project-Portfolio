@@ -1,0 +1,27 @@
+[
+  {
+    "lv": 1,
+    "minXp": 0,
+    "titleKey": "mascotBondLv1"
+  },
+  {
+    "lv": 2,
+    "minXp": 30,
+    "titleKey": "mascotBondLv2"
+  },
+  {
+    "lv": 3,
+    "minXp": 90,
+    "titleKey": "mascotBondLv3"
+  },
+  {
+    "lv": 4,
+    "minXp": 200,
+    "titleKey": "mascotBondLv4"
+  },
+  {
+    "lv": 5,
+    "minXp": 360,
+    "titleKey": "mascotBondLv5"
+  }
+]

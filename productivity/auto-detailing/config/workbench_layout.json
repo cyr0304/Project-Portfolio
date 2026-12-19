@@ -1,0 +1,17 @@
+{
+  "task_columns": [
+    ["任务编号", "short_id", 22], ["任务类型", "task_type", 20], ["客户姓名", "name", 14], ["车牌号", "plate", 14], ["手机号", "phone", 16],
+    ["施工项目", "project_name", 34], ["施工/推算参考日", "service_date", 18], ["应回访或会员到期日", "due_date", 21], ["回访原因及日期来源", "reason", 52],
+    ["默认话术", "draft_default", 62], ["简短话术", "draft_short", 50], ["亲切话术", "draft_friendly", 62], ["草稿来源", "provider", 29], ["风险标记", "risk", 38],
+    ["话术版本", "selected_variant", 12], ["审核状态", "review_status", 18], ["最终修改话术", "final_text", 62], ["操作员工", "operator", 16],
+    ["发送状态", "send_status", 18], ["发送时间", "sent_at", 23], ["回访结果", "contact_result", 18], ["员工备注", "staff_note", 46],
+    ["预约时间", "appointment_at", 23], ["回访登记消费金额", "consumption_amount", 22], ["行版本", "row_version", 10], ["_task_key", "task_id", 12], ["_workbook_id", "workbook_id", 12]
+  ],
+  "editable_keys": ["selected_variant", "review_status", "final_text", "operator", "send_status", "sent_at", "contact_result", "staff_note", "appointment_at", "consumption_amount"],
+  "review_statuses": ["待审核", "审核通过", "修改后通过", "退回重新生成", "拒绝发送"],
+  "send_statuses": ["未发送", "已人工发送", "发送失败", "状态未知"],
+  "contact_results": ["已联系", "客户有意向", "已预约", "暂不需要", "未回复", "已到店", "已完成消费", "客户投诉", "其他情况"],
+  "contact_columns": ["记录时间", "任务编号", "客户姓名", "车牌号", "项目", "操作员工", "发送状态", "发送时间", "回访结果", "预约时间", "回访登记消费金额", "员工备注"],
+  "anomaly_columns": ["来源工作表", "原Excel行号", "客户姓名", "车牌号", "手机号", "项目或卡类型", "上次施工日期", "原名单日期或到期日", "异常事项", "处置说明"],
+  "summary_columns": ["指标", "数值", "口径"]
+}

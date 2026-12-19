@@ -1,0 +1,21 @@
+{
+  "name": "suika-fruit-slice",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "A tactile 3D fruit slicing arcade game with durable local records",
+  "author": "SUIKA",
+  "main": "desktop/main.cjs",
+  "scripts": { "start": "node server.mjs", "test": "node --test tests/*.test.mjs desktop/*.test.cjs", "desktop": "electron .", "desktop:dist": "node tools/build-desktop.mjs", "android:dist": "node tools/build-android.mjs", "ios:prepare": "node tools/prepare-ios.mjs" },
+  "devDependencies": { "electron": "44.7.2", "electron-builder": "26.0.12" },
+  "build": {
+    "appId": "com.suika.fruitslice",
+    "productName": "西瓜切水果",
+    "executableName": "Suika",
+    "directories": { "output": "发布包/Windows" },
+    "files": ["dist/**/*", "desktop/main.cjs", "desktop/preload.cjs", "desktop/record-store.cjs", "desktop/smoke.cjs", "desktop/icon.ico", "package.json", "THIRD_PARTY_NOTICES.md"],
+    "asar": true,
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "desktop/icon.ico", "signAndEditExecutable": true, "artifactName": "西瓜切水果-${version}-x64-安装包.${ext}" },
+    "nsis": { "oneClick": false, "perMachine": false, "allowElevation": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "西瓜切水果", "uninstallDisplayName": "西瓜切水果", "deleteAppDataOnUninstall": false, "runAfterFinish": true }
+  }
+}

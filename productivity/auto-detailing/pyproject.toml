@@ -1,0 +1,6 @@
+[project]
+name = "auto-detailing-ai"
+version = "0.3.0"
+description = "Local QQ IMAP intake, grounded draft generation and Excel review workflow"
+requires-python = ">=3.11"
+dependencies = ["openpyxl>=3.1,<4", "pypdf>=5,<7"]

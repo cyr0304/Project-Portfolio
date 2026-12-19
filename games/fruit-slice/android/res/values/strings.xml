@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">西瓜切水果</string>
+  <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+    <item name="android:fontFamily">sans</item><item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowActionModeOverlay">true</item><item name="android:windowBackground">#101b17</item>
+    <item name="android:colorAccent">#c5eb87</item><item name="android:statusBarColor">#101b17</item><item name="android:navigationBarColor">#101b17</item>
+  </style>
+</resources>

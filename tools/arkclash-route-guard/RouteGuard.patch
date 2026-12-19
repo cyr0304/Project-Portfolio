@@ -1,0 +1,237 @@
+--- a/AppScope/app.json5
++++ b/AppScope/app.json5
+@@ -4,7 +4,7 @@
+     "vendor": "VOD-Studio",
+     // 构建时由 hvigorfile.ts 按 versionName 重算，这里的值不生效。
+     "versionCode": 1000,
+-    "versionName": "0.7.2", // x-release-please-version
++    "versionName": "0.7.2-guard.1", // x-release-please-version
+     "icon": "$media:layered_image",
+     "configuration": "$profile:configuration",
+     "label": "$string:app_name",
+@@ -12,3 +12,4 @@
+   }
+ }
+ 
++
+--- /dev/null
++++ b/entry/src/main/ets/client/RouteGuard.ets
+@@ -0,0 +1,146 @@
++import { http } from '@kit.NetworkKit';
++import { call, reloadProfile } from './Controller';
++import { ControllerSocket } from './ControllerSocket';
++import { logEvent } from '../shared/EventLog';
++import { yamlPath } from '../shared/profiles/Store';
++import { flushProxySelections } from './Proxies';
++
++interface WarningLine { payload: string; }
++interface NodeRow { type: string; now?: string; all?: string[]; }
++interface Catalog { proxies: Record<string, NodeRow>; }
++interface SwitchBody { name: string; }
++interface Sample { delay: number; }
++
++// Only operate on the active manual selector. Never persist a temporary fallback.
++export class RouteGuard {
++  private serial: number = 0;
++  private dir: string = '';
++  private profile: string = '';
++  private key: string = '';
++  private live: () => boolean = (): boolean => false;
++  private changed: () => void = (): void => {};
++  private socket: ControllerSocket = new ControllerSocket('/logs?level=warning',
++    (text: string): void => this.warning(text));
++  private pending: number = -1;
++  private hits: number[] = [];
++  private group: string = '';
++  private busy: boolean = false;
++  private next: number = 0;
++  private rebuild: number = 0;
++
++  start(dir: string, profile: string, key: string, live: () => boolean, changed: () => void): void {
++    this.live = live;
++    this.changed = changed;
++    if (key === this.key) { this.socket.start(dir); return; }
++    this.stop();
++    this.key = key;
++    this.dir = dir;
++    this.profile = profile;
++    this.socket.start(dir);
++    logEvent('info', 'guard_ready');
++    this.schedule('start', 4500);
++  }
++
++  stop(): void {
++    if (this.key === '') { return; }
++    this.serial++;
++    this.key = '';
++    this.socket.stop();
++    this.hits = [];
++    this.group = '';
++    if (this.pending !== -1) { clearTimeout(this.pending); this.pending = -1; }
++  }
++
++  network(): void {
++    if (this.key !== '') { this.schedule('network', 3500); }
++  }
++
++  private warning(text: string): void {
++    if (this.busy || Date.now() < this.next || !this.live()) { return; }
++    try {
++      const line = (JSON.parse(text) as WarningLine).payload;
++      const result = /dial (.+?) \(match /.exec(line);
++      if (!result || !/deadline exceeded|timeout|protect outbound socket|network is unreachable/i.test(line)) { return; }
++      if (this.group !== result[1]) { this.hits = []; this.group = result[1]; }
++      const now = Date.now();
++      this.hits = this.hits.filter((v: number): boolean => now - v < 20000);
++      this.hits.push(now);
++      if (this.hits.length >= 3) { this.hits = []; this.schedule('timeouts', 700); }
++    } catch (_) {}
++  }
++
++  private schedule(reason: string, delay: number): void {
++    if (this.busy || this.pending !== -1) { return; }
++    const id = this.serial;
++    this.pending = setTimeout((): void => {
++      this.pending = -1;
++      if (this.serial !== id || !this.live() || this.busy) { return; }
++      this.busy = true;
++      this.check(id, reason).catch((): void => {
++        logEvent('warning', 'guard_check_error');
++      }).finally((): void => { this.busy = false; });
++    }, delay);
++  }
++
++  private async table(): Promise<Record<string, NodeRow>> {
++    return (JSON.parse(await call(this.dir, http.RequestMethod.GET, '/proxies')) as Catalog).proxies;
++  }
++
++  private async probe(name: string, local: boolean = false): Promise<boolean> {
++    const url = local ? 'https://www.baidu.com/' : 'https://www.google.com/generate_204';
++    try {
++      const path = '/proxies/' + encodeURIComponent(name) + '/delay?timeout=3600&url=' + encodeURIComponent(url);
++      const sample = JSON.parse(await call(this.dir, http.RequestMethod.GET, path, undefined, 4600)) as Sample;
++      return sample.delay > 0;
++    } catch (_) { return false; }
++  }
++
++  private async check(id: number, reason: string): Promise<void> {
++    const valid = (): boolean => this.serial === id && this.live();
++    const rows = await this.table();
++    const group = reason === 'timeouts' ? this.group : '🌍 国外网站';
++    const row = rows[group];
++    if (!valid() || row?.type !== 'Selector' || !row.now || !row.all) { return; }
++    const primary = row.now;
++    const kind = rows[primary]?.type;
++    if (!kind || ['Direct','Reject','Selector','URLTest','Fallback','LoadBalance','Pass','RejectDrop'].includes(kind)) { return; }
++    const initial = await Promise.all([this.probe('DIRECT', true), this.probe(primary)]);
++    if (!valid()) { return; }
++    logEvent('info', 'guard_probe', { kv: { 'trigger': reason, 'direct': initial[0], 'proxy': initial[1] } });
++    if (initial[1] || !initial[0]) { return; }
++    this.next = Date.now() + 60000;
++    const flag = primary.slice(0, 4);
++    const rate = /-(\d+(?:\.\d+)?)x(?:-|$)/.exec(primary);
++    const alternatives = row.all.filter((n: string): boolean =>
++      n !== primary && rows[n]?.type === kind && rate !== null && primary.charCodeAt(0) === 55356 &&
++      n.startsWith(flag) && /-(\d+(?:\.\d+)?)x(?:-|$)/.exec(n)?.[1] === rate[1] &&
++      !/福利|仅限|剩余|到期|流量/.test(n)).slice(0, 4);
++    const second = await Promise.all([primary, ...alternatives].map((n: string): Promise<boolean> => this.probe(n)));
++    if (!valid() || second[0]) { return; }
++    const stillCurrent = async (): Promise<boolean> => {
++      if (!valid()) { return false; }
++      await flushProxySelections(this.dir);
++      const fresh = await this.table();
++      return valid() && fresh[group]?.now === primary;
++    };
++    const index = second.indexOf(true);
++    if (index > 0) {
++      const target = alternatives[index - 1];
++      if (!await this.probe(target) || !await stillCurrent()) { return; }
++      const body: SwitchBody = { name: target };
++      await call(this.dir, http.RequestMethod.PUT, '/proxies/' + encodeURIComponent(group), JSON.stringify(body));
++      if (valid()) { this.changed(); logEvent('info', 'guard_temporary_switch'); }
++      return;
++    }
++    logEvent('warning', 'guard_no_route', { kv: { 'tested': second.length } });
++    if (Date.now() < this.rebuild || !await this.probe('DIRECT', true) || !await stillCurrent()) { return; }
++    this.rebuild = Date.now() + 600000;
++    const profile = this.profile;
++    logEvent('warning', 'guard_reload_start');
++    await reloadProfile(this.dir, profile, yamlPath(this.dir, profile), profile);
++    if (!valid()) { return; }
++    this.changed();
++    const ok = await this.probe(primary);
++    logEvent('info', 'guard_reload_result', { kv: { 'proxy': ok } });
++  }
++}
+--- a/entry/src/main/ets/client/Connection.ets
++++ b/entry/src/main/ets/client/Connection.ets
+@@ -1,3 +1,4 @@
++import { RouteGuard } from './RouteGuard';
+ import { common } from '@kit.AbilityKit';
+ import { preferences } from '@kit.ArkData';
+ import { BusinessError } from '@kit.BasicServicesKit';
+@@ -91,6 +92,7 @@
+   private modeGeneration: number = 0;
+   private startPending?: Promise<void>;
+   private settingsPending: Promise<void> = Promise.resolve();
++  private guard: RouteGuard = new RouteGuard();
+   private foreground: boolean = false;
+   private diagnosticsReceiverMounted: boolean = false;
+   private diagnosticsCapture?: ControllerSocket;
+@@ -180,6 +182,10 @@
+       return;
+     }
+     this.foreground = visible;
++    if (visible && this.wantConnected && backgroundKeep.enabled && backgroundKeep.state === 'suspended') {
++      backgroundKeep.retry();
++      logEvent('info', 'guard_keep_resume');
++    }
+     this.syncEvents();
+     if (visible) {
+       // 回前台不无条件失效路由；状态或底层网络真有变化时由 recheck 和 watchNetwork 刷新。
+@@ -300,7 +306,9 @@
+     }
+     hilog.info(0x0A11, 'ArkClashBench', 'vpn_host_lost');
+     logEvent('warning', 'host_lost', { kv: { 'foreground': this.foreground, 'wantConnected': this.wantConnected } });
++    this.guard.stop();
+     if (!this.foreground && !this.backgroundRecovery()) {
++      logEvent('warning', 'guard_recovery_deferred', { kv: { 'keep': backgroundKeep.state, 'reason': backgroundKeep.suspendReason } });
+       return;
+     }
+     if (!this.wantConnected) {
+@@ -668,6 +676,7 @@
+   }
+ 
+   private applyStopped(): void {
++    this.guard.stop();
+     const wasStopped = this.hostState === 'stopped' && !this.coreReady && this.state === ConnectionState.Disconnected &&
+       this.forward === 'stopped' && !this.listenersOpen && !this.tunAttached && !this.vpnCreated;
+     this.noteHostState('stopped', '');
+@@ -733,6 +742,14 @@
+       this.connectFailed = false;
+     }
+     this.routeRevision = `${this.bootId}/${this.revision}/${this.routeEpoch}`;
++    if (this.connected && status.forward === 'running' && status.profile !== '' && this.mode === 'rule') {
++      const pid = status.profile;
++      this.guard.start(this.filesDir, pid, status.bootId + '/' + pid,
++        (): boolean => this.connected && !this.busy && this.activeCoreProfile === pid && this.mode === 'rule',
++        (): void => { this.invalidateRoute(); });
++    } else {
++      this.guard.stop();
++    }
+     if (status.running && !switching && !this.recovering) {
+       this.setWantConnected(status.intent === 'started');
+     }
+@@ -899,6 +916,7 @@
+           this.defaultNetId = netId;
+           this.defaultNetBearers = bearers;
+           this.invalidateRoute();
++          this.guard.network();
+         }
+         if (!this.netCheckQueued) {
+           break;
+@@ -958,3 +976,4 @@
+ }
+ 
+ export const connection: Connection = new Connection();
++

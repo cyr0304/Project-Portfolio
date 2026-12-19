@@ -1,0 +1,11 @@
+{
+  "provider": "knowledge_template",
+  "base_url": "",
+  "model": "",
+  "timeout_seconds": 30,
+  "max_output_tokens": 1200,
+  "temperature": 0.3,
+  "json_mode": false,
+  "fallback_to_template": true,
+  "credentials": {"provider": "windows_dpapi", "encrypted_file": "config/private/model_api_key.dpapi"}
+}

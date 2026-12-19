@@ -1,0 +1,1582 @@
+{
+  "dragonFlame0": {
+    "ox": 14,
+    "oy": 4,
+    "rows": [
+      ".f.",
+      "YVf",
+      ".f."
+    ]
+  },
+  "dragonFlame1": {
+    "ox": 14,
+    "oy": 3,
+    "rows": [
+      "..fF.",
+      ".YVfF",
+      "VYYfF",
+      ".fF.."
+    ]
+  },
+  "dragonFlame2": {
+    "ox": 14,
+    "oy": 3,
+    "rows": [
+      "...fF.",
+      ".fYVfF",
+      "VYYfF.",
+      "..fF.."
+    ]
+  },
+  "whaleSpout0": {
+    "ox": 5,
+    "oy": -3,
+    "rows": [
+      ".B..B.",
+      "..AA..",
+      "..BA..",
+      "..AA.."
+    ]
+  },
+  "whaleSpout1": {
+    "ox": 4,
+    "oy": -5,
+    "rows": [
+      ".B....B.",
+      "B.A..A.B",
+      "..AB.BA.",
+      "...AA...",
+      "...BA...",
+      "...AA..."
+    ]
+  },
+  "whaleSpout2": {
+    "ox": 3,
+    "oy": -5,
+    "rows": [
+      "..B....B..",
+      ".A......A.",
+      "B...BB...B",
+      "....AA....",
+      ".B..BA..B.",
+      "....AA...."
+    ]
+  },
+  "quill1": {
+    "ox": 15,
+    "oy": 3,
+    "rows": [
+      "..B",
+      ".B.",
+      "k.."
+    ]
+  },
+  "quill2": {
+    "ox": 16,
+    "oy": 4,
+    "rows": [
+      "..B",
+      ".B.",
+      "k.."
+    ]
+  },
+  "keysL": {
+    "ox": 1,
+    "oy": 7,
+    "rows": [
+      "..q##q........",
+      "vEvqqEvEvEvEvE",
+      "DbDbGvbbbbDbDb",
+      "CCCCCCCCCCCCCC"
+    ]
+  },
+  "keysR": {
+    "ox": 1,
+    "oy": 7,
+    "rows": [
+      "........q##q..",
+      "vEvEvEvEq#qEvE",
+      "DbDbDvbbbbGbDb",
+      "CCCCCCCCCCCCCC"
+    ]
+  },
+  "holdHead": {
+    "ox": 0,
+    "oy": -1,
+    "rows": [
+      "..sss......sss..",
+      ".sq##s....s##qs.",
+      ".s##s......s##s.",
+      ".ss..........ss."
+    ]
+  },
+  "sheet": {
+    "ox": 12,
+    "oy": 8,
+    "rows": [
+      "cccccc",
+      "ckkccc",
+      "gggggg"
+    ]
+  },
+  "mug": {
+    "ox": 13,
+    "oy": 4,
+    "rows": [
+      "..DDDD",
+      "DDDbwD",
+      "D.DbbD",
+      "DDDbbD",
+      "..DDDD"
+    ]
+  },
+  "cloth1": {
+    "ox": 13,
+    "oy": 2,
+    "rows": [
+      "cw..",
+      "wccc",
+      ".cwc",
+      "..c."
+    ]
+  },
+  "cloth2": {
+    "ox": 14,
+    "oy": 3,
+    "rows": [
+      "..cw",
+      "cccw",
+      ".cwc",
+      "..c."
+    ]
+  },
+  "bowl": {
+    "ox": 12,
+    "oy": 7,
+    "rows": [
+      "wwwww",
+      "DBwBD",
+      ".DDD."
+    ]
+  },
+  "bowlEmpty": {
+    "ox": 12,
+    "oy": 8,
+    "rows": [
+      "DgggD",
+      ".DDD."
+    ]
+  },
+  "chop1": {
+    "ox": 12,
+    "oy": 4,
+    "rows": [
+      "...n",
+      "..n.",
+      ".n..",
+      "n..."
+    ]
+  },
+  "chop2": {
+    "ox": 12,
+    "oy": 3,
+    "rows": [
+      "...n",
+      "..n.",
+      ".n..",
+      "w..."
+    ]
+  },
+  "fishDish": {
+    "ox": 11,
+    "oy": 7,
+    "rows": [
+      ".PPsPP.",
+      "DDDDDDD",
+      ".DDDDD."
+    ]
+  },
+  "fishBone": {
+    "ox": 11,
+    "oy": 7,
+    "rows": [
+      ".M.M.M.",
+      "DDDDDDD",
+      ".DDDDD."
+    ]
+  },
+  "envS": {
+    "ox": 12,
+    "oy": 5,
+    "rows": [
+      "dddddd",
+      "ddwwdd",
+      "dwddwd",
+      "dwwwwd",
+      "dddddd"
+    ]
+  },
+  "envSOpen": {
+    "ox": 12,
+    "oy": 4,
+    "rows": [
+      "..dd..",
+      ".dwwd.",
+      "dddddd",
+      "dwwwwd",
+      "dwwwwd",
+      "dddddd"
+    ]
+  },
+  "letter": {
+    "ox": 14,
+    "oy": 1,
+    "rows": [
+      "ddddddd",
+      "dcccccd",
+      "dgggccd",
+      "dcccccd",
+      "dggggcd",
+      "dcccccd",
+      "dggccrd",
+      "ddddddd"
+    ]
+  },
+  "seed": {
+    "ox": 15,
+    "oy": 8,
+    "grounded": true,
+    "rows": [
+      "On",
+      "nO"
+    ]
+  },
+  "p1": {
+    "ox": 16,
+    "oy": 7,
+    "grounded": true,
+    "rows": [
+      "O",
+      "l",
+      "l"
+    ]
+  },
+  "p2": {
+    "ox": 16,
+    "oy": 6,
+    "grounded": true,
+    "rows": [
+      "O",
+      "l",
+      "l",
+      "l"
+    ]
+  },
+  "p3": {
+    "ox": 14,
+    "oy": 5,
+    "grounded": true,
+    "rows": [
+      "..O..",
+      "..l..",
+      "O.l.O",
+      ".lll.",
+      "..l.."
+    ]
+  },
+  "p4": {
+    "ox": 14,
+    "oy": 3,
+    "grounded": true,
+    "rows": [
+      "..O..",
+      "O.l.O",
+      ".lll.",
+      "O.l.O",
+      ".lll.",
+      "..l..",
+      "..l.."
+    ]
+  },
+  "d1": {
+    "ox": 13,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      "...O...",
+      "O.....O",
+      ".O...O.",
+      ".......",
+      "O.....O",
+      ".......",
+      ".......",
+      "...O..."
+    ]
+  },
+  "d2": {
+    "ox": 13,
+    "oy": -2,
+    "grounded": true,
+    "rows": [
+      ".q...q.",
+      "...q...",
+      "q.....q",
+      ".......",
+      ".q...q.",
+      ".......",
+      "...q..."
+    ]
+  },
+  "wilt1": {
+    "ox": 14,
+    "oy": 3,
+    "grounded": true,
+    "rows": [
+      "..q..",
+      "q.l.q",
+      ".lll.",
+      "q.l.q",
+      ".lll.",
+      "..l..",
+      "..l.."
+    ]
+  },
+  "wilt2": {
+    "ox": 14,
+    "oy": 4,
+    "grounded": true,
+    "rows": [
+      "q....",
+      ".q.q.",
+      "..ll.",
+      ".q.l.",
+      "..ll.",
+      "..l.."
+    ]
+  },
+  "wilt3": {
+    "ox": 15,
+    "oy": 6,
+    "grounded": true,
+    "rows": [
+      "Q.Q",
+      ".l.",
+      "Ql.",
+      ".l."
+    ]
+  },
+  "bfUp": {
+    "ox": 13,
+    "oy": -4,
+    "rows": [
+      "B...B",
+      "BB.BB",
+      ".BkB.",
+      "..k.."
+    ]
+  },
+  "bfDn": {
+    "ox": 13,
+    "oy": -4,
+    "rows": [
+      ".....",
+      ".....",
+      "BBkBB",
+      ".BkB."
+    ]
+  },
+  "bfLeftUp": {
+    "ox": 1,
+    "oy": -5,
+    "rows": [
+      "B...B",
+      "BB.BB",
+      ".BkB.",
+      "..k.."
+    ]
+  },
+  "bfLeftDn": {
+    "ox": 1,
+    "oy": -5,
+    "rows": [
+      ".....",
+      ".....",
+      "BBkBB",
+      ".BkB."
+    ]
+  },
+  "bfRest": {
+    "ox": 7,
+    "oy": -3,
+    "rows": [
+      "..B..",
+      ".BB..",
+      "..k.."
+    ]
+  },
+  "stickUp": {
+    "ox": 14,
+    "oy": -9,
+    "rows": [
+      "WW",
+      "GG",
+      "GG",
+      "GG",
+      "GG",
+      "GG",
+      "GG"
+    ]
+  },
+  "stickLT": {
+    "ox": 9,
+    "oy": -9,
+    "rows": [
+      ".....tt",
+      "WG...tt",
+      ".GG..tt",
+      "..GG.tt",
+      "...GGtt",
+      "....GGt",
+      ".....GG"
+    ]
+  },
+  "stickRT": {
+    "rows": [
+      "tt.....",
+      "tt...GW",
+      "tt..GG.",
+      "tt.GG..",
+      "ttGG...",
+      "tGG....",
+      "GG....."
+    ],
+    "ox": 14,
+    "oy": -9
+  },
+  "sirenDim": {
+    "ox": 5,
+    "oy": -4,
+    "rows": [
+      "..LL..",
+      ".xxxx.",
+      ".xxxx.",
+      "llllll"
+    ]
+  },
+  "sirenL": {
+    "ox": 5,
+    "oy": -4,
+    "rows": [
+      "..Lx..",
+      ".HLxx.",
+      ".LLxx.",
+      "llllll"
+    ]
+  },
+  "sirenF": {
+    "ox": 5,
+    "oy": -4,
+    "rows": [
+      "..HH..",
+      ".LHHL.",
+      ".LLLL.",
+      "llllll"
+    ]
+  },
+  "sirenR": {
+    "rows": [
+      "..xL..",
+      ".xxLH.",
+      ".xxLL.",
+      "llllll"
+    ],
+    "ox": 5,
+    "oy": -4
+  },
+  "beamL": {
+    "ox": -1,
+    "oy": -7,
+    "rows": [
+      "J.....",
+      ".j....",
+      "..j...",
+      "......",
+      "Jjjj..",
+      "......",
+      ".Jjj.."
+    ]
+  },
+  "beamF": {
+    "ox": 4,
+    "oy": -7,
+    "rows": [
+      "J..JJ..J",
+      ".j.jj.j."
+    ]
+  },
+  "micStand": {
+    "ox": 1,
+    "oy": 4,
+    "grounded": true,
+    "rows": [
+      "......ZZ......",
+      "......Zz......",
+      "......ZZ......",
+      "......Z.......",
+      "......Z.......",
+      ".....ZZZZ....."
+    ]
+  },
+  "micSink1": {
+    "ox": 1,
+    "oy": 6,
+    "grounded": true,
+    "rows": [
+      "......ZZ......",
+      "......Zz......",
+      "......ZZ......",
+      ".....ZZZZ....."
+    ]
+  },
+  "micSink2": {
+    "ox": 1,
+    "oy": 8,
+    "grounded": true,
+    "rows": [
+      "......ZZ......",
+      ".....ZZZZ....."
+    ]
+  },
+  "smoke": {
+    "ox": 6,
+    "oy": -4,
+    "rows": [
+      ".m.",
+      "mm.",
+      ".mm",
+      ".m."
+    ]
+  },
+  "iceCrystal": {
+    "ox": 5,
+    "oy": -6,
+    "rows": [
+      "..av..",
+      ".aavv.",
+      "aaavvv",
+      ".aavv.",
+      "..av.."
+    ]
+  },
+  "iceCrystalHi": {
+    "ox": 5,
+    "oy": -7,
+    "rows": [
+      "..av..",
+      ".aavv.",
+      "aaavvv",
+      ".aavv.",
+      "..av.."
+    ]
+  },
+  "laser0": {
+    "ox": 16,
+    "oy": 7,
+    "grounded": true,
+    "rows": [
+      ".p.",
+      "pRp",
+      ".p."
+    ]
+  },
+  "laser1": {
+    "ox": 18,
+    "oy": 8,
+    "grounded": true,
+    "rows": [
+      ".R.",
+      "RpR"
+    ]
+  },
+  "laser2": {
+    "ox": 15,
+    "oy": 8,
+    "grounded": true,
+    "rows": [
+      "pRp",
+      ".R."
+    ]
+  },
+  "blueprint": {
+    "ox": 12,
+    "oy": 2,
+    "rows": [
+      "BBBBBBB",
+      "BEEEEBB",
+      "BEBBBEB",
+      "BEEEEBB",
+      "BEBBBEB",
+      "BBBBBBB"
+    ]
+  },
+  "headband": {
+    "ox": 1,
+    "oy": 1,
+    "rows": [
+      ".LLLLLLLLLLLL.L",
+      "..HHHHHHHHHH..L"
+    ]
+  },
+  "goalFlame0": {
+    "ox": 4,
+    "oy": -7,
+    "grounded": true,
+    "rows": [
+      "...Y...",
+      "..fYf..",
+      ".FfYfF.",
+      "FfYVYfF"
+    ]
+  },
+  "goalFlame1": {
+    "ox": 4,
+    "oy": -7,
+    "grounded": true,
+    "rows": [
+      "..Y....",
+      ".fYf..Y",
+      "FfYVYf.",
+      ".FfYfF."
+    ]
+  },
+  "goggles": {
+    "ox": 3,
+    "oy": 0,
+    "rows": [
+      "gAAg..gAAg",
+      "gEAg..gEAg"
+    ]
+  },
+  "iceCrystalSpin": {
+    "ox": 6,
+    "oy": -7,
+    "rows": [
+      ".av.",
+      "aavv",
+      "aavv",
+      ".av."
+    ]
+  },
+  "flag0": {
+    "ox": 14,
+    "oy": -6,
+    "rows": [
+      "lAAAA.",
+      "lAAyA.",
+      "lAAAA.",
+      "l.....",
+      "l.....",
+      "l.....",
+      "l....."
+    ]
+  },
+  "flag1": {
+    "ox": 14,
+    "oy": -6,
+    "rows": [
+      "l..AAA",
+      "lAAyAA",
+      "lAAA..",
+      "l.....",
+      "l.....",
+      "l.....",
+      "l....."
+    ]
+  },
+  "shadesProp": {
+    "ox": 3,
+    "oy": 2,
+    "rows": [
+      "ZZZZ..ZZZZ",
+      "ZEZZ..ZEZZ"
+    ]
+  },
+  "surfboard": {
+    "ox": 1,
+    "oy": 8,
+    "grounded": true,
+    "rows": [
+      "..AAAAAAAAAA..",
+      ".AEEEEEEEEEEA."
+    ]
+  },
+  "waveSplash0": {
+    "ox": -3,
+    "oy": 6,
+    "grounded": true,
+    "rows": [
+      "..E.",
+      "E.A.",
+      ".AA."
+    ]
+  },
+  "waveSplash1": {
+    "ox": -3,
+    "oy": 6,
+    "grounded": true,
+    "rows": [
+      "E...",
+      ".EA.",
+      "AA.."
+    ]
+  },
+  "cloudBig": {
+    "ox": 12,
+    "oy": 2,
+    "rows": [
+      "..www..",
+      ".wEEEw.",
+      "wwwwwbw",
+      ".bbbbb."
+    ]
+  },
+  "cloudMid": {
+    "ox": 13,
+    "oy": 3,
+    "rows": [
+      ".www.",
+      "wEEbw",
+      ".bbb."
+    ]
+  },
+  "cubeGlow": {
+    "ox": 13,
+    "oy": 3,
+    "rows": [
+      ".y.y.",
+      "AEEEA",
+      "AEyEA",
+      "AAAAA"
+    ]
+  },
+  "hourglass0": {
+    "ox": 13,
+    "oy": 1,
+    "rows": [
+      "nnnnn",
+      ".byb.",
+      "..y..",
+      ".b.b.",
+      "nnnnn"
+    ]
+  },
+  "hourglass1": {
+    "ox": 13,
+    "oy": 1,
+    "rows": [
+      "nnnnn",
+      ".b.b.",
+      "..y..",
+      ".byb.",
+      "nnnnn"
+    ]
+  },
+  "pocketWatch": {
+    "ox": 12,
+    "oy": 4,
+    "rows": [
+      "..y..",
+      ".ywy.",
+      "ywnwy",
+      ".yyy."
+    ]
+  },
+  "micHand": {
+    "ox": 13,
+    "oy": 2,
+    "rows": [
+      ".ZZ.",
+      "ZwZZ",
+      ".gg.",
+      "..g.",
+      "..g."
+    ]
+  },
+  "spotlight": {
+    "ox": 5,
+    "oy": -9,
+    "rows": [
+      "..VV..",
+      ".VyyV.",
+      "V.yy.V"
+    ]
+  },
+  "book0": {
+    "ox": 12,
+    "oy": 4,
+    "rows": [
+      "BBBBB",
+      "BwwwB",
+      "BwgwB",
+      "BwwwB",
+      "BBBBB"
+    ]
+  },
+  "book1": {
+    "ox": 12,
+    "oy": 4,
+    "rows": [
+      "BB.BB",
+      "BwBwB",
+      "BwgwB",
+      "BwBwB",
+      "BB.BB"
+    ]
+  },
+  "bulbOff": {
+    "ox": 5,
+    "oy": -8,
+    "rows": [
+      "..gg..",
+      ".g..g.",
+      ".g..g.",
+      "..cc.."
+    ]
+  },
+  "bulbOn": {
+    "ox": 5,
+    "oy": -9,
+    "rows": [
+      "y.yy.y",
+      ".yVVy.",
+      "yVVVVy",
+      "..yy..",
+      "..cc.."
+    ]
+  },
+  "hotCup0": {
+    "ox": 12,
+    "oy": 3,
+    "rows": [
+      ".m..m.",
+      "m..m..",
+      "DDDDD.",
+      "DnnnDD",
+      "DnnnD.",
+      ".DDD.."
+    ]
+  },
+  "hotCup1": {
+    "ox": 12,
+    "oy": 3,
+    "rows": [
+      "m..m..",
+      ".m..m.",
+      "DDDDD.",
+      "DnnnDD",
+      "DnnnD.",
+      ".DDD.."
+    ]
+  },
+  "donut0": {
+    "ox": 12,
+    "oy": 4,
+    "rows": [
+      ".ppp.",
+      "pywpp",
+      "pp.pn",
+      "nnnnn",
+      ".nnn."
+    ]
+  },
+  "donut1": {
+    "ox": 12,
+    "oy": 4,
+    "rows": [
+      ".pp..",
+      "pyw..",
+      "pp.pn",
+      "nnnnn",
+      ".nnn."
+    ]
+  },
+  "habCactus": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      "...P...",
+      "..lGl..",
+      "l.lGl..",
+      "lGlGl.l",
+      "..lGlGl",
+      ".nnnnn.",
+      "..nnn.."
+    ]
+  },
+  "habLamp": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      "...yy...",
+      "..lYYl..",
+      ".lYVVYl.",
+      ".lVVVVl.",
+      "..yVVy..",
+      "...zy...",
+      "...z....",
+      "..zzy...",
+      ".lzzzzl."
+    ]
+  },
+  "habLantern": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      "...kk...",
+      "..k..k..",
+      "..yyyy..",
+      ".l.VV.l.",
+      ".lbVVbl.",
+      ".lbYYbl.",
+      ".l.ff.l.",
+      "..yyyy..",
+      ".nyYYyn.",
+      ".nnnnnn."
+    ]
+  },
+  "habCandle": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      "...V....",
+      "..YV....",
+      "..fVf...",
+      "..www...",
+      "..wcc...",
+      "..wcw...",
+      "..wcc.yy",
+      ".yyyyy.y",
+      "..nyyn.."
+    ]
+  },
+  "habCampfire": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      ".....V..",
+      "...Y....",
+      "..fVY...",
+      ".fYVVf..",
+      ".FfVYFf.",
+      ".nnFFnn.",
+      "zeeeeeez",
+      ".zllllz."
+    ]
+  },
+  "habCrystal": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      "....E...",
+      "...EAK..",
+      ".E.EAK..",
+      ".AKAAK.E",
+      ".AKCAKAK",
+      ".CKCCKKC",
+      ".zZZZKKz",
+      "ZZZzZZZZ",
+      ".ZZZZZZ."
+    ]
+  },
+  "habStarjar": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      "...nn...",
+      "..bnnb..",
+      ".bEIIEb.",
+      ".bIVVIb.",
+      ".bIAEKb.",
+      ".b.EV.b.",
+      ".bIiiIb.",
+      ".bbEEbb.",
+      "..bbbb.."
+    ]
+  },
+  "habHourglass": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      ".nnnnn.",
+      ".nbybn.",
+      "..byb..",
+      "...y...",
+      "..byb..",
+      ".nbybn.",
+      ".nnnnn."
+    ]
+  },
+  "habCoffee": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      "..m.m...",
+      "...m.m..",
+      "..m.m...",
+      ".wnnnw..",
+      ".wccwcww",
+      ".wccwc.w",
+      ".wccwcww",
+      ".gwwwwg."
+    ]
+  },
+  "habBooks": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      "..rryrr.",
+      "..rwwwr.",
+      ".BByBBBB",
+      ".BwwwwB.",
+      "SSSSyySS",
+      "SccccccS",
+      "SSSSSSSS"
+    ]
+  },
+  "habVinyl": {
+    "ox": 0,
+    "oy": 0,
+    "grounded": true,
+    "rows": [
+      "......kk",
+      "..ZZZZk.",
+      ".ZZrrZk.",
+      ".ZZyZZg.",
+      ".ZZZZZZ.",
+      "nnnnnnnn",
+      "nnnkkyyn"
+    ]
+  },
+  "terminalA": {
+    "rows": [
+      ".vvvvvvv.",
+      "vZZZZZZZv",
+      "vZGZZZZZv",
+      "vZZGZEEZv",
+      "vZGZZZZZv",
+      "vZZZZZZZv",
+      "DbbbbbbbD",
+      ".CCCCCCC."
+    ],
+    "ox": -7,
+    "oy": 1
+  },
+  "terminalB": {
+    "rows": [
+      ".vvvvvvv.",
+      "vZZZZZZZv",
+      "vZGZZZZZv",
+      "vZZGZZZZv",
+      "vZGZZZZZv",
+      "vZZZZZZZv",
+      "DbbbbbbbD",
+      ".CCCCCCC."
+    ],
+    "ox": -7,
+    "oy": 1
+  },
+  "safetyGlasses": {
+    "rows": [
+      ".CCC....CCC.",
+      "CEAACCCCAEEC",
+      "CAZAC..CAZAC",
+      ".CCC....CCC."
+    ],
+    "ox": 2,
+    "oy": 2
+  },
+  "confirmSign": {
+    "rows": [
+      ".YYYYYYY.",
+      "YVVVVVVVY",
+      "YVVVZVVVY",
+      "YVVVZVVVY",
+      "YVVVZVVVY",
+      "YVVVVVVVY",
+      "YVVVZVVVY",
+      "YVVVVVVVY",
+      ".YYYYYYY.",
+      "....l....",
+      "....l....",
+      "....l....",
+      "....l....",
+      "....l...."
+    ],
+    "ox": 12,
+    "oy": -7
+  },
+  "flaskA": {
+    "rows": [
+      "..EEE..",
+      "..bab..",
+      "..bab..",
+      ".baGab.",
+      "baGGGGb",
+      "bGGWGGb",
+      ".bbbbb."
+    ],
+    "ox": 13,
+    "oy": 2
+  },
+  "flaskB": {
+    "rows": [
+      "..EEE..",
+      "..bGb..",
+      "..bab..",
+      ".baGab.",
+      "bGWGGGb",
+      "bGGGGGb",
+      ".bbbbb."
+    ],
+    "ox": 13,
+    "oy": 2
+  },
+  "stickUpM": {
+    "rows": [
+      "WW",
+      "NN",
+      "NN",
+      "NN",
+      "NN",
+      "NN",
+      "NN"
+    ],
+    "ox": 0,
+    "oy": -9
+  },
+  "stickLTM": {
+    "rows": [
+      "uu.....",
+      "uu...NW",
+      "uu..NN.",
+      "uu.NN..",
+      "uuNN...",
+      "uNN....",
+      "NN....."
+    ],
+    "ox": 0,
+    "oy": -9
+  },
+  "stickRTM": {
+    "rows": [
+      ".....uu",
+      "WN...uu",
+      ".NN..uu",
+      "..NN.uu",
+      "...NNuu",
+      "....NNu",
+      ".....NN"
+    ],
+    "ox": -5,
+    "oy": -9
+  },
+  "beamR": {
+    "rows": [
+      ".....J",
+      "....j.",
+      "...j..",
+      "......",
+      "..jjjJ",
+      "......",
+      "..jjJ."
+    ],
+    "ox": 11,
+    "oy": -7
+  },
+  "sirenDimB": {
+    "ox": 5,
+    "oy": -4,
+    "rows": [
+      "..AA..",
+      ".CCCC.",
+      ".CCCC.",
+      "llllll"
+    ]
+  },
+  "sirenLB": {
+    "ox": 5,
+    "oy": -4,
+    "rows": [
+      "..AC..",
+      ".EACC.",
+      ".AACC.",
+      "llllll"
+    ]
+  },
+  "sirenFB": {
+    "ox": 5,
+    "oy": -4,
+    "rows": [
+      "..EE..",
+      ".AEEA.",
+      ".AAAA.",
+      "llllll"
+    ]
+  },
+  "sirenRB": {
+    "rows": [
+      "..CA..",
+      ".CCAE.",
+      ".CCAA.",
+      "llllll"
+    ],
+    "ox": 5,
+    "oy": -4
+  },
+  "beamLB": {
+    "ox": -1,
+    "oy": -7,
+    "rows": [
+      "I.....",
+      ".i....",
+      "..i...",
+      "......",
+      "Iiii..",
+      "......",
+      ".Iii.."
+    ]
+  },
+  "beamRB": {
+    "rows": [
+      ".....I",
+      "....i.",
+      "...i..",
+      "......",
+      "..iiiI",
+      "......",
+      "..iiI."
+    ],
+    "ox": 11,
+    "oy": -7
+  },
+  "beamFB": {
+    "ox": 4,
+    "oy": -7,
+    "rows": [
+      "I..II..I",
+      ".i.ii.i."
+    ]
+  },
+  "fire10": {
+    "rows": [
+      "......................",
+      "..........F...........",
+      ".........Ff...........",
+      "....VVVVVVVVVVVVVV....",
+      "....V............V....",
+      "..f.V............V....",
+      "....V............V....",
+      "...FV............V....",
+      "..VVV............VVV..",
+      "..V................V..",
+      "..V................V..",
+      ".FVVV............VVVF.",
+      ".fYfVV.V.VVVV.V.VVfYf.",
+      "FfYfYV.V.VYYV.V.VffYfF"
+    ],
+    "ox": -3,
+    "oy": -4,
+    "grounded": true
+  },
+  "fire11": {
+    "rows": [
+      "......................",
+      "........F.............",
+      ".........f............",
+      "....VVVVVVVVVVVVVV....",
+      "....V............V....",
+      "....V............Vf...",
+      "....V............V....",
+      "....V............V....",
+      "..VVV............VVV..",
+      "..V................V..",
+      "..V................VF.",
+      ".FVVV............VVVf.",
+      ".fYfVV.V.VVVV.V.VVfYf.",
+      "FfYfYV.V.VYYV.V.VffYfF"
+    ],
+    "ox": -3,
+    "oy": -4,
+    "grounded": true
+  },
+  "fire12": {
+    "rows": [
+      "......................",
+      "........F.............",
+      ".........f............",
+      "....VVVVVVVVVVVVVV....",
+      "....V............V....",
+      "....V............V....",
+      "....V............V....",
+      "....V............V....",
+      "..VVV............VVVF.",
+      "..V................VF.",
+      "..V................VF.",
+      ".FVVV............VVVf.",
+      ".fYfVV.V.VVVV.V.VVfYf.",
+      "FfYfYV.V.VYYV.V.VffYfF"
+    ],
+    "ox": -3,
+    "oy": -4,
+    "grounded": true
+  },
+  "fire13": {
+    "rows": [
+      "......................",
+      "..........F...........",
+      "..........fF..........",
+      "....VVVVVVVVVVVVVV....",
+      "....V............V....",
+      "f...V............V....",
+      "....V............V....",
+      "....V............V....",
+      "..VVV............VVV..",
+      "..V................V..",
+      ".FV................V..",
+      ".fVVV............VVVF.",
+      ".fYfVV.V.VVVV.V.VVfYf.",
+      "FfYfYV.V.VYYV.V.VffYfF"
+    ],
+    "ox": -3,
+    "oy": -4,
+    "grounded": true
+  },
+  "fire20": {
+    "rows": [
+      "......................",
+      "..........F...........",
+      "..f......Ff...........",
+      ".........ff...........",
+      "...F....FffF..........",
+      "...F....ffYf.F........",
+      "...fVVVVVVVVVVVVVV....",
+      "..ffV............V....",
+      "..ffV............Vf...",
+      ".fYfV............Vff..",
+      ".fYfV............VffF.",
+      "FfVVV............VVVf.",
+      "fYV................VfF",
+      "fYV................VYf",
+      "fYVVV............VVVYf",
+      "YYYYVV.V.VVVV.V.VVYYYY",
+      "YYYYYV.V.VYYV.V.VYYYYY"
+    ],
+    "ox": -3,
+    "oy": -7,
+    "grounded": true
+  },
+  "fire21": {
+    "rows": [
+      "......................",
+      ".......F..............",
+      "........f.............",
+      "........ff........f...",
+      "........fff...........",
+      "........Ffff..........",
+      "........FfYff......F..",
+      "....VVVVVVVVVVVVVV.f..",
+      "....V............V.fF.",
+      "...FV............VFff.",
+      "...fV............VfYf.",
+      "..fYV............VfYfF",
+      ".fVVV............VVVYf",
+      ".fV................VYf",
+      "fYV................VYf",
+      "fYVVV............VVVYY",
+      "YYYYVV.V.VVVV.V.VVYYYY",
+      "YYYYYV.V.VYYV.V.VYYYYY"
+    ],
+    "ox": -3,
+    "oy": -8,
+    "grounded": true
+  },
+  "fire22": {
+    "rows": [
+      "......................",
+      "......f...............",
+      "......................",
+      "......................",
+      "........F.............",
+      "........FF............",
+      "........FfF...........",
+      "........fff...........",
+      "...F....ffYf...F......",
+      "...fVVVVVVVVVVVVVV..F.",
+      "..ffV............V..f.",
+      "..ffV............V.Ff.",
+      ".fYfV............V.ff.",
+      ".fYfV............VFffF",
+      "FfVVV............VVVfF",
+      "fYV................VYf",
+      "fYV................VYf",
+      "fYVVV............VVVYf",
+      "YYYYVV.V.VVVV.V.VVYYYY",
+      "YYYYYV.V.VYYV.V.VYYYYY"
+    ],
+    "ox": -3,
+    "oy": -10,
+    "grounded": true
+  },
+  "fire23": {
+    "rows": [
+      "......................",
+      "..........F...........",
+      "..........fF..........",
+      "..........ff..........",
+      "f........FffF.........",
+      ".........fYff.........",
+      ".........fYYfF...F....",
+      ".F..VVVVVVVVVVVVVVF...",
+      ".FF.V............Vf...",
+      ".ff.V............Vff..",
+      ".ffFV............VffF.",
+      ".fYfV............VYYf.",
+      "FfVVV............VVVfF",
+      "fYV................VYf",
+      "fYV................VYf",
+      "fYVVV............VVVYf",
+      "YYYYVV.V.VVVV.V.VVYYYY",
+      "YYYYYV.V.VYYV.V.VYYYYY"
+    ],
+    "ox": -3,
+    "oy": -8,
+    "grounded": true
+  },
+  "fire30": {
+    "rows": [
+      "......................",
+      "..f.......F...........",
+      ".........Ff...........",
+      "...F.....ff...........",
+      "...F....FffF..........",
+      "...f....ffYf.f...F....",
+      "..ff...FfYYf.....f....",
+      "..ff...ffYYfF....fF...",
+      ".FffF.FfYYYYfF...ff...",
+      ".fYYf.ffYYYYfFF..fYf..",
+      "FfYYVVVVVVVVVVVVVVYfF.",
+      "fYYYV............VYYf.",
+      "fYYYV............VYYfF",
+      "fYYYV............VYYYf",
+      "YYYYV............VYYYf",
+      "YYVVV............VVVYY",
+      "YYV................VYY",
+      "YYV................VYY",
+      "YYVVV............VVVYY",
+      "YYYYVV.V.VVVV.V.VVYYYY",
+      "YYYYYV.V.VYYV.V.VYYYYY"
+    ],
+    "ox": -3,
+    "oy": -11,
+    "grounded": true
+  },
+  "fire31": {
+    "rows": [
+      "......................",
+      ".......F..............",
+      ".......fF.........f...",
+      ".......FfF............",
+      ".......FffF...........",
+      ".......FfYfF.......F..",
+      ".......FfYff.......f..",
+      ".....f.FfYYff......fF.",
+      "....ff.FfYYYff....Fff.",
+      "...Fff.FfYYYYfF...fYf.",
+      "...fYfFfYYYYYff...fYfF",
+      "..fYVVVVVVVVVVVVVVfYYf",
+      ".FfYV............VYYYf",
+      ".fYYV............VYYYf",
+      "fYYYV............VYYYY",
+      "fYYYV............VYYYY",
+      "YYVVV............VVVYY",
+      "YYV................VYY",
+      "YYV................VYY",
+      "YYVVV............VVVYY",
+      "YYYYVV.V.VVVV.V.VVYYYY",
+      "YYYYYV.V.VYYV.V.VYYYYY"
+    ],
+    "ox": -3,
+    "oy": -12,
+    "grounded": true
+  },
+  "fire32": {
+    "rows": [
+      "......................",
+      "......f...............",
+      "......................",
+      "......................",
+      "........F.............",
+      "........f.............",
+      "........ff............",
+      "...F...FffF...........",
+      "...f...FfYf...........",
+      "..ff...ffYYf........f.",
+      "..ff...ffYYf........fF",
+      ".FffF.FfYYYYf..F...ffF",
+      ".fYYf.ffYYYYf.FF...fYf",
+      "FfYYVVVVVVVVVVVVVVfYYf",
+      "fYYYV............VfYYf",
+      "fYYYV............VfYYf",
+      "fYYYV............VYYYf",
+      "YYYYV............VYYYY",
+      "YYVVV............VVVYY",
+      "YYV................VYY",
+      "YYV................VYY",
+      "YYVVV............VVVYY",
+      "YYYYVV.V.VVVV.V.VVYYYY",
+      "YYYYYV.V.VYYV.V.VYYYYY"
+    ],
+    "ox": -3,
+    "oy": -14,
+    "grounded": true
+  },
+  "fire33": {
+    "rows": [
+      "......................",
+      "..........F...........",
+      "..........fF..........",
+      "f.........ff..........",
+      ".........FffF.........",
+      ".........fYff....F....",
+      ".F.......fYYfF...FF...",
+      ".f......FfYYff...ff...",
+      ".ff.....fYYYYfF..ffF..",
+      ".ff.....fYYYYff..fYf..",
+      "FffF..FFfYYYYYfF.fYfF.",
+      "FfYfVVVVVVVVVVVVVVYYf.",
+      "fYYfV............VYYfF",
+      "fYYYV............VYYYf",
+      "fYYYV............VYYYf",
+      "YYYYV............VYYYY",
+      "YYVVV............VVVYY",
+      "YYV................VYY",
+      "YYV................VYY",
+      "YYVVV............VVVYY",
+      "YYYYVV.V.VVVV.V.VVYYYY",
+      "YYYYYV.V.VYYV.V.VYYYYY"
+    ],
+    "ox": -3,
+    "oy": -12,
+    "grounded": true
+  }
+}

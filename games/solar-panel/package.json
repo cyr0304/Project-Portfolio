@@ -1,0 +1,20 @@
+{
+  "name": "solar-system-panel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Build workspace for the solar-system ZCode MCP App plugin",
+  "scripts": {
+    "build": "node build.mjs",
+    "smoke": "node src/smoke-test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/core": "^2.3.1",
+    "@modelcontextprotocol/ext-apps": "^2.0.3",
+    "@modelcontextprotocol/server": "^2.0.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

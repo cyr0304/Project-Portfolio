@@ -1,0 +1,32 @@
+{
+  "name": "codex-prism-lite",
+  "version": "0.2.6-lite",
+  "description": "Local chat-only fork of XiGuaOhh/codex-prism. GPL-3.0-only.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "author": "XiGuaOhh (Ported from RMvdesi/obsidian-prism)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XiGuaOhh/codex-prism.git"
+  },
+  "homepage": "https://github.com/XiGuaOhh/codex-prism#readme",
+  "bugs": {
+    "url": "https://github.com/XiGuaOhh/codex-prism/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "codex-prism": "./bin/codex-prism.mjs"
+  },
+  "keywords": [
+    "codex",
+    "openai-codex",
+    "theme",
+    "optical-ui",
+    "wallpaper",
+    "obsidian-prism",
+    "cdp",
+    "gpl-3.0"
+  ]
+}

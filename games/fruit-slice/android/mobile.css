@@ -1,0 +1,7 @@
+html.android-app,html.android-app body{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+.android-app #scene{touch-action:none}.android-app .topbar{padding-top:max(16px,env(safe-area-inset-top));padding-left:max(6%,env(safe-area-inset-left));padding-right:max(6%,env(safe-area-inset-right))}
+.android-app button{touch-action:manipulation}.android-app .records-table-wrap{-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.android-app .icon-button svg{pointer-events:none}
+@media(hover:none){.android-app .icon-button:hover{transform:none}}
+.android-app .home-instructions>span:last-child{font-size:11px}.android-app .icon-button{min-width:40px;min-height:40px}
+@media(max-width:360px){.android-app .top-actions{gap:5px}.android-app .game-mode .brand{gap:4px}.android-app .game-mode .brand>span{font-size:14px}}

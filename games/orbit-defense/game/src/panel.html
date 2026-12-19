@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>太阳系行星防御 PLUS 2</title>
+    <style>
+/*__STYLES__*/
+    </style>
+  </head>
+  <body>
+    <canvas id="stage" aria-label="太阳系行星防御游戏画布"></canvas>
+
+    <header class="hud">
+      <div class="stats">
+        <div class="pill"><span class="label">得分</span><b id="stat-score">0</b></div>
+        <div class="pill"><span class="label">最高</span><b id="stat-best">–</b></div>
+        <div class="pill"><span class="label">等级</span><b id="stat-level">1</b></div>
+        <div class="pill"><span class="label">进度</span><b id="stat-kills">0/10</b></div>
+        <div class="pill shields"><span class="label">护盾</span><b id="stat-shields">◆◆◆</b></div>
+        <div class="pill combo"><span class="label">连击</span><b id="stat-combo">–</b></div>
+        <div class="pill flare"><span class="label">耀斑</span><b id="stat-flare">0/12</b></div>
+        <div class="pill buffs"><span class="label">增益</span><b id="stat-buffs">–</b></div>
+        <div class="pill coins"><span class="label">金币</span><b id="stat-coins">0</b></div>
+        <div class="pill threat"><span class="label">航路</span><b id="stat-threat">安全</b></div>
+      </div>
+      <div class="controls">
+        <button id="btn-fleet" class="icon" title="小行星背包与布阵（B）" aria-label="打开小行星背包">◈ 背包</button>
+        <button id="btn-focus" class="icon focus" title="智能拦截头号威胁（Q）" aria-label="智能拦截头号威胁">◎</button>
+        <button id="btn-pause" class="icon" title="暂停 / 继续（空格）" aria-label="暂停或继续">⏸</button>
+        <button id="btn-speed" class="icon" title="切换 1× / 2× 速度" aria-label="切换速度">1×</button>
+        <button id="btn-board" class="icon" title="排行榜" aria-label="排行榜">🏆</button>
+        <button id="btn-sound" class="icon" title="音效开关（M）" aria-label="音效开关" aria-pressed="false">🔇</button>
+        <button id="btn-full" class="icon hidden" title="全屏" aria-label="全屏">⛶</button>
+        <button id="btn-restart" class="icon" title="重新开始（R）" aria-label="重新开始">↻</button>
+      </div>
+    </header>
+
+    <aside id="fleet-panel" class="fleet-panel hidden" aria-label="小行星背包与招募"></aside>
+    <div id="overlay" class="overlay hidden"><div id="overlay-card" class="card"></div></div>
+    <div id="badge" class="badge hidden">离线预览模式 · 成绩不会保存</div>
+
+    <script>
+/*__SCRIPT__*/
+    </script>
+  </body>
+</html>

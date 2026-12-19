@@ -1,0 +1,3 @@
+import {createRequire} from 'node:module';import {readFileSync,writeFileSync} from 'node:fs';import path from 'node:path';import os from 'node:os';
+const require=createRequire(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp/package.json'));const sharp=require('sharp');
+const png=await sharp(readFileSync('dist/icon.svg')).resize(256,256).png().toBuffer();const header=Buffer.alloc(22);header.writeUInt16LE(1,2);header.writeUInt16LE(1,4);header.writeUInt16LE(1,10);header.writeUInt16LE(32,12);header.writeUInt32LE(png.length,14);header.writeUInt32LE(22,18);writeFileSync('desktop/icon.ico',Buffer.concat([header,png]));

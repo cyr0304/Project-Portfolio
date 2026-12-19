@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#10161c">
+  <meta name="description" content="COUNSEL RUSH 律师快跑：一位西装律师穿越纽约中城的 3D 无尽跑酷。换道、跳跃、滑铲，收集加速、护盾、磁吸与双倍计费。">
+  <title>COUNSEL RUSH · 律师快跑</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230c1217'/%3E%3Crect x='7' y='7' width='50' height='50' rx='3' fill='none' stroke='%23d8b46e' stroke-width='2'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='25' fill='%23d8b46e'%3ECR%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" data-state="menu">
+    <canvas id="game-canvas" aria-label="COUNSEL RUSH 游戏画面"></canvas>
+
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="speed-vignette" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <header id="hud" class="hud" aria-label="游戏状态">
+      <div class="hud-left">
+        <div class="hud-brand">
+          <span class="mini-mark">CR</span>
+          <span class="hud-brandtext">COUNSEL RUSH</span>
+        </div>
+        <div class="score-wrap">
+          <span class="hud-label">SCORE</span>
+          <span id="score" class="score-value">000000</span>
+        </div>
+        <div class="hud-meta">
+          <span id="distance">0 m</span>
+          <span class="meta-sep"></span>
+          <span>BEST <b id="hud-best">0</b></span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="coin-hud" aria-label="金币">
+          <span class="coin-glyph">$</span>
+          <span id="coin-count">0</span>
+        </div>
+        <button id="sound-btn" class="round-btn" type="button" aria-label="静音">
+          <svg class="icon-sound" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4.5 9.2h3.3L13 5v14l-5.2-4.2H4.5V9.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path class="sound-wave" d="M16 8.6a5 5 0 0 1 0 6.8M18.6 6a8.6 8.6 0 0 1 0 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path class="sound-slash" d="m16.2 9 5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button id="pause-btn" class="round-btn" type="button" aria-label="暂停">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8.5 6.5v11M15.5 6.5v11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="power-stack" class="power-stack" aria-label="道具状态">
+      <div class="power-chip" data-power="boost">
+        <div class="power-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.8 2.8 5.8 13h5l-1.2 8.2L18 10h-5l.8-7.2Z" fill="currentColor"/></svg>
+        </div>
+        <div class="power-copy">
+          <span>加速</span>
+          <div class="power-track"><i class="power-timer"></i></div>
+        </div>
+      </div>
+      <div class="power-chip" data-power="shield">
+        <div class="power-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8 20 6v6.1c0 4.1-3.1 7.5-8 9.1-4.9-1.6-8-5-8-9.1V6l8-3.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.3 11.7 2.4 2.4 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="power-copy">
+          <span>护盾</span>
+          <div class="power-track"><i class="power-timer"></i></div>
+        </div>
+      </div>
+      <div class="power-chip" data-power="magnet">
+        <div class="power-icon">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4v8a7 7 0 0 0 14 0V4h-4v8a3 3 0 0 1-6 0V4H5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 7.5h4M15 7.5h4" stroke="currentColor" stroke-width="1.7"/></svg>
+        </div>
+        <div class="power-copy">
+          <span>磁吸</span>
+          <div class="power-track"><i class="power-timer"></i></div>
+        </div>
+      </div>
+      <div class="power-chip" data-power="double">
+        <div class="power-icon">
+          <span class="power-2x">×2</span>
+        </div>
+        <div class="power-copy">
+          <span>双倍计费</span>
+          <div class="power-track"><i class="power-timer"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite">
+      <div class="toast-mark" aria-hidden="true"></div>
+      <div class="toast-text">
+        <strong id="toast-title"></strong>
+        <span id="toast-sub"></span>
+      </div>
+    </div>
+
+    <div id="countdown" class="countdown" aria-live="assertive">
+      <span id="countdown-num">3</span>
+      <small id="countdown-sub">COURT IN SESSION</small>
+    </div>
+
+    <div id="tutorial" class="tutorial">
+      <span class="desktop-only"><kbd>A</kbd><kbd>D</kbd> 换道 <i></i><kbd>W</kbd> 跳跃 <i></i><kbd>S</kbd> 滑铲 <i></i><kbd>P</kbd> 暂停</span>
+      <span class="touch-only">左右滑动换道 <i></i> 上滑跳跃 <i></i> 下滑滑铲</span>
+    </div>
+
+    <section id="menu-screen" class="screen menu-screen" aria-label="开始界面">
+      <div class="menu-wash" aria-hidden="true"></div>
+      <div class="menu-rail" aria-hidden="true">
+        <span>MADISON AVE</span><span>5:47 PM</span><span>40.7527° N</span>
+      </div>
+      <div class="menu-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>MIDTOWN, NEW YORK · 5:47 PM</div>
+        <h1 class="logo">
+          <span class="logo-line">COUNSEL</span>
+          <span class="logo-line logo-rush">RUSH<span class="logo-period">.</span></span>
+        </h1>
+        <div class="logo-cn">律 师 快 跑</div>
+        <p class="lede">开庭还有三分钟。<br>你的车堵在六个街区外，计费器还开着。<br><em>现在——跑。</em></p>
+
+        <div class="docket">
+          <div><span>CASE NO.</span><b>42-1042</b></div>
+          <div><span>COURTROOM</span><b>9B</b></div>
+          <div><span>STATUS</span><b class="late">LATE</b></div>
+        </div>
+
+        <div class="menu-cta">
+          <button id="start-btn" class="primary-btn" type="button">
+            <span class="btn-label">开始冲刺</span>
+            <span class="btn-key">PRESS SPACE</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+          <div class="best-line">PERSONAL BEST <b id="menu-best">0</b></div>
+        </div>
+
+        <div class="controls-line">
+          <span class="desktop-only"><kbd>A</kbd><kbd>D</kbd> 换道</span>
+          <span class="desktop-only"><kbd>W</kbd> 跳跃</span>
+          <span class="desktop-only"><kbd>S</kbd> 滑铲</span>
+          <span class="touch-only">滑动换道 · 跳跃 · 滑铲</span>
+          <span class="controls-sep"></span>
+          <span class="power-preview"><i class="dot boost"></i>加速</span>
+          <span class="power-preview"><i class="dot shield"></i>护盾</span>
+          <span class="power-preview"><i class="dot magnet"></i>磁吸</span>
+          <span class="power-preview"><i class="dot double"></i>双倍</span>
+        </div>
+      </div>
+      <footer class="menu-footer">
+        <span>NEW YORK COUNTY SUPREME COURT</span>
+        <span>EST. 2026 · A ONE-MAN RUSH</span>
+      </footer>
+    </section>
+
+    <section id="pause-screen" class="screen pause-screen" aria-label="暂停">
+      <div class="screen-card pause-card">
+        <div class="eyebrow"><span class="eyebrow-dot"></span>RECESS</div>
+        <h2>休庭片刻。</h2>
+        <p>纽约不会等你，但游戏会。</p>
+        <div class="card-actions">
+          <button id="resume-btn" class="primary-btn compact" type="button">
+            <span class="btn-label">继续奔跑</span><span class="btn-arrow">→</span>
+          </button>
+          <button id="quit-btn" class="ghost-btn" type="button">退出本局</button>
+        </div>
+        <div class="pause-hint">按 <kbd>P</kbd> 或 <kbd>ESC</kbd> 继续</div>
+      </div>
+    </section>
+
+    <section id="over-screen" class="screen over-screen" aria-label="本局结束">
+      <div class="screen-card over-card">
+        <div class="verdict-stamp">MISTRIAL</div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span>CASE DISMISSED</div>
+        <h2>城市赢下了<br>这一局。</h2>
+        <p id="death-cause" class="death-cause">你被拦在了第 42 街。</p>
+        <div id="rank-line" class="rank-line"><span>BILLABLE RANK</span><b id="rank-name">SUMMER ASSOCIATE</b></div>
+        <div id="record-badge" class="record-badge">NEW PERSONAL BEST</div>
+        <div class="result-grid">
+          <div><span>FINAL SCORE</span><b id="final-score">0</b></div>
+          <div><span>DISTANCE</span><b id="final-distance">0 m</b></div>
+          <div><span>BILLABLES</span><b id="final-coins">0</b></div>
+          <div><span>PERSONAL BEST</span><b id="final-best">0</b></div>
+        </div>
+        <div class="card-actions">
+          <button id="retry-btn" class="primary-btn" type="button">
+            <span class="btn-label">重新开庭</span>
+            <span class="btn-key">PRESS SPACE</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button id="menu-btn" class="ghost-btn" type="button">返回标题</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="loader" class="loader" aria-live="polite">
+      <div class="loader-mark">CR</div>
+      <div class="loader-rule"><i></i></div>
+      <p>正在整理领带 · LOADING THE CITY</p>
+    </div>
+    <noscript><div class="noscript">需要启用 JavaScript 才能开庭。</div></noscript>
+  </div>
+  <script src="./dist/game.js"></script>
+</body>
+</html>

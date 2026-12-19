@@ -1,0 +1,150 @@
+[
+  {
+    "id": "poke",
+    "cat": "direct",
+    "xp": 4,
+    "cdMs": 2500,
+    "titleKey": "mc_poke_t",
+    "hintKey": "mc_poke_h"
+  },
+  {
+    "id": "pet",
+    "cat": "direct",
+    "xp": 6,
+    "cdMs": 4000,
+    "titleKey": "mc_pet_t",
+    "hintKey": "mc_pet_h"
+  },
+  {
+    "id": "feed_donut",
+    "cat": "direct",
+    "xp": 12,
+    "cdMs": 8000,
+    "titleKey": "mc_feed_donut_t",
+    "hintKey": "mc_feed_donut_h"
+  },
+  {
+    "id": "feed_coffee",
+    "cat": "direct",
+    "xp": 12,
+    "cdMs": 8000,
+    "titleKey": "mc_feed_coffee_t",
+    "hintKey": "mc_feed_coffee_h"
+  },
+  {
+    "id": "sleep_wake",
+    "cat": "direct",
+    "xp": 5,
+    "cdMs": 5000,
+    "titleKey": "mc_sleep_wake_t",
+    "hintKey": "mc_sleep_wake_h"
+  },
+  {
+    "id": "tower_stack",
+    "cat": "direct",
+    "xp": 10,
+    "cdMs": 12000,
+    "titleKey": "mc_tower_stack_t",
+    "hintKey": "mc_tower_stack_h"
+  },
+  {
+    "id": "toss_angry",
+    "cat": "direct",
+    "xp": 3,
+    "cdMs": 10000,
+    "titleKey": "mc_toss_angry_t",
+    "hintKey": "mc_toss_angry_h"
+  },
+  {
+    "id": "chroma_cat",
+    "cat": "direct",
+    "xp": 15,
+    "cdMs": 30000,
+    "titleKey": "mc_chroma_cat_t",
+    "hintKey": "mc_chroma_cat_h",
+    "secret": true,
+    "species": [
+      "cat"
+    ]
+  },
+  {
+    "id": "typing_punct",
+    "cat": "workflow",
+    "xp": 3,
+    "cdMs": 8000,
+    "titleKey": "mc_typing_punct_t",
+    "hintKey": "mc_typing_punct_h"
+  },
+  {
+    "id": "send_salute",
+    "cat": "workflow",
+    "xp": 4,
+    "cdMs": 5000,
+    "titleKey": "mc_send_salute_t",
+    "hintKey": "mc_send_salute_h"
+  },
+  {
+    "id": "slash_theater",
+    "cat": "workflow",
+    "xp": 8,
+    "cdMs": 10000,
+    "titleKey": "mc_slash_theater_t",
+    "hintKey": "mc_slash_theater_h"
+  },
+  {
+    "id": "camp_handoff",
+    "cat": "workflow",
+    "xp": 4,
+    "cdMs": 6000,
+    "titleKey": "mc_camp_handoff_t",
+    "hintKey": "mc_camp_handoff_h"
+  },
+  {
+    "id": "code_copied",
+    "cat": "workflow",
+    "xp": 5,
+    "cdMs": 8000,
+    "titleKey": "mc_code_copied_t",
+    "hintKey": "mc_code_copied_h"
+  },
+  {
+    "id": "ripple_gaze",
+    "cat": "workflow",
+    "xp": 3,
+    "cdMs": 12000,
+    "titleKey": "mc_ripple_gaze_t",
+    "hintKey": "mc_ripple_gaze_h"
+  },
+  {
+    "id": "task_complete",
+    "cat": "ecosystem",
+    "xp": 8,
+    "cdMs": 15000,
+    "titleKey": "mc_task_complete_t",
+    "hintKey": "mc_task_complete_h"
+  },
+  {
+    "id": "files_changed",
+    "cat": "ecosystem",
+    "xp": 5,
+    "cdMs": 12000,
+    "titleKey": "mc_files_changed_t",
+    "hintKey": "mc_files_changed_h"
+  },
+  {
+    "id": "drag_social",
+    "cat": "ecosystem",
+    "xp": 6,
+    "cdMs": 15000,
+    "titleKey": "mc_drag_social_t",
+    "hintKey": "mc_drag_social_h"
+  },
+  {
+    "id": "mini_crabs",
+    "cat": "ecosystem",
+    "xp": 10,
+    "cdMs": 30000,
+    "titleKey": "mc_mini_crabs_t",
+    "hintKey": "mc_mini_crabs_h"
+  }
+]

@@ -1,0 +1,16 @@
+import {chromium} from './qa-runtime.mjs';import {spawn} from 'node:child_process';import {mkdir,readFile,writeFile} from 'node:fs/promises';import assert from 'node:assert/strict';
+await mkdir('artifacts',{recursive:true});const server=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'4191'},stdio:['ignore','pipe','pipe']});
+let browser;const errors=[],checks=[];
+try{
+  for(let i=0;i<50;i++){try{if((await fetch('http://127.0.0.1:4191/health')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
+  browser=await chromium.launch({channel:'msedge',headless:true});const context=await browser.newContext({viewport:{width:1440,height:900}});const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:4191/?qa=1');await page.waitForFunction(()=>document.querySelector('#loading').classList.contains('hidden'));await page.click('#start');const f=await page.evaluate(()=>window.__suika.fixture());
+  await page.mouse.move(f[0].x-80,f[0].y);await page.mouse.down();await page.mouse.move(f[2].x+80,f[2].y,{steps:16});await page.mouse.up();await page.evaluate(()=>{window.__suika.fixture(['orange','kiwi','orange']);window.__suika.advance(5);});
+  await page.click('#result-records');await page.waitForSelector('#records-modal:not(.hidden)');await page.waitForFunction(()=>document.querySelectorAll('#records-body tr').length===1);assert.equal(await page.locator('#records-best').innerText(),'55');
+  assert.ok((await page.locator('#records-modal').boundingBox()).width>700);await page.screenshot({path:'artifacts/records-desktop.png'});checks.push('completed run, final score and full-width dashboard');
+  const download=page.waitForEvent('download');await page.click('#export-json');await(await download).saveAs('artifacts/browser-records-export.json');assert.equal(JSON.parse(await readFile('artifacts/browser-records-export.json','utf8')).runs[0].score,55);checks.push('browser JSON export');
+  const csv=page.waitForEvent('download');await page.click('#export-csv');await(await csv).saveAs('artifacts/browser-records-export.csv');assert.ok((await readFile('artifacts/browser-records-export.csv','utf8')).startsWith('\ufeff'));checks.push('browser CSV export with BOM');
+  await page.click('#close-records');await page.click('#again');await page.evaluate(()=>{window.__suika.setTime(12);window.__suika.pause();});await page.click('#back-home');await page.reload();await page.waitForFunction(()=>document.querySelector('#loading').classList.contains('hidden'));await page.click('#records');await page.waitForFunction(()=>document.querySelectorAll('#records-body tr').length===2);checks.push('abandoned run and history survive reload');
+  await page.setViewportSize({width:390,height:844});await page.waitForTimeout(250);const box=await page.locator('#records-modal').boundingBox();assert.ok(box.x>=0&&box.x+box.width<=390);await page.screenshot({path:'artifacts/records-mobile.png'});checks.push('mobile history layout');
+  assert.deepEqual(errors,[]);await writeFile('artifacts/records-browser-report.json',JSON.stringify({ok:true,checks,errors},null,2));console.log(JSON.stringify({ok:true,checks,errors}));
+}finally{await browser?.close();server.kill();}

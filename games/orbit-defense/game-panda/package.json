@@ -1,0 +1,25 @@
+{
+  "name": "solar-system-plus-panel",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Public orbit defense game panel",
+  "scripts": {
+    "build": "node build.mjs",
+    "smoke": "node src/smoke-test.mjs",
+    "sim": "node src/panel-sim-test.mjs",
+    "sim:local": "node src/panel-sim-test.mjs --local",
+    "sim:store": "node src/panel-sim-test.mjs --store",
+    "test": "node build.mjs && node src/smoke-test.mjs && node src/panel-sim-test.mjs && node src/panel-sim-test.mjs --local && node src/panel-sim-test.mjs --store && node src/panel-sim-test.mjs --board",
+    "sim:board": "node src/panel-sim-test.mjs --board"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/core": "^2.3.1",
+    "@modelcontextprotocol/ext-apps": "^2.0.3",
+    "@modelcontextprotocol/server": "^2.0.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

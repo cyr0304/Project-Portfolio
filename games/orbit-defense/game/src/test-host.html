@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>太阳系面板 · 模拟宿主（仅测试用）</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0b0f18;
+        color: #dfe8ff;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        overflow: hidden;
+      }
+
+      #frame {
+        position: absolute;
+        inset: 0 0 148px 0;
+        width: 100%;
+        height: calc(100% - 148px);
+        border: 0;
+        display: block;
+      }
+
+      #log {
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 148px;
+        overflow: auto;
+        padding: 6px 10px;
+        background: #070b12;
+        border-top: 1px solid #1e2a44;
+        font: 11px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+        white-space: pre-wrap;
+      }
+
+      #log b {
+        color: #6ee7ff;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="frame" src="../dist/solar-panel.html" title="solar panel"></iframe>
+    <div id="log"></div>
+    <script>
+      // Minimal MCP Apps host: performs the ui/initialize handshake, answers the
+      // panel's requests, and delivers a tool result — enough to exercise the real
+      // panel bundle in a browser without ZCode.
+      const frame = document.getElementById("frame");
+      const logEl = document.getElementById("log");
+
+      const host = {
+        // A real host keeps widget state in its own memory across a view remount.
+        widgetState: JSON.parse(sessionStorage.getItem("mockWidgetState") ?? "null"),
+        calls: [],
+        notifications: [],
+        theme: sessionStorage.getItem("mockTheme") ?? "dark",
+        errors: [],
+      };
+      window.__host = host;
+
+      // Capture panel-side runtime errors: a throw inside the panel's
+      // requestAnimationFrame loop would otherwise just freeze the canvas.
+      frame.addEventListener("load", () => {
+        try {
+          frame.contentWindow.addEventListener("error", (event) => {
+            host.errors.push({
+              message: event.message,
+              source: `${event.filename}:${event.lineno}:${event.colno}`,
+              stack: event.error?.stack ?? null,
+            });
+            log(`<b>PANEL ERROR</b> ${event.message} @ ${event.filename}:${event.lineno}`);
+            console.error("panel error", event.error ?? event.message);
+          });
+          frame.contentWindow.addEventListener("unhandledrejection", (event) => {
+            host.errors.push({ message: `unhandledrejection: ${event.reason}`, stack: null });
+            log(`<b>PANEL REJECTION</b> ${event.reason}`);
+          });
+        } catch (error) {
+          log(`error capture unavailable: ${error.message}`);
+        }
+      });
+
+      function log(line) {
+        logEl.textContent += `${String(line).replace(/<\/?b>/g, "")}\n`;
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+
+      // Records live behind the test server's /__solar API (the real plugin
+      // records.json), so browser play shares one scoreboard with in-app play.
+      // When the API is unreachable the harness degrades to zeros and report
+      // calls fail loudly instead of pretending to save.
+      const ZERO_RECORDS = {
+        best: 0,
+        bestCombo: 0,
+        games: 0,
+        totalDestroyed: 0,
+        totalBosses: 0,
+        totalScore: 0,
+        averageScore: 0,
+        lastPlayedAt: null,
+      };
+
+      async function api(pathname, options) {
+        try {
+          const response = await fetch(pathname, options);
+          return response.ok ? await response.json() : null;
+        } catch {
+          return null;
+        }
+      }
+
+      const fetchRecords = () => api("/__solar/records");
+
+      const reportRecord = (args) =>
+        api("/__solar/report", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(args ?? {}),
+        });
+
+      function reply(id, result) {
+        frame.contentWindow.postMessage({ jsonrpc: "2.0", id, result }, "*");
+      }
+
+      function replyError(id, message) {
+        frame.contentWindow.postMessage({ jsonrpc: "2.0", id, error: { code: -32000, message } }, "*");
+      }
+
+      function notify(method, params) {
+        frame.contentWindow.postMessage({ jsonrpc: "2.0", method, params }, "*");
+      }
+
+      const handlers = {
+        "ui/initialize": () => ({
+          protocolVersion: "2026-01-26",
+          hostInfo: { name: "mock-host", version: "1.0.0" },
+          hostCapabilities: {
+            serverTools: { listChanged: false },
+            serverResources: { listChanged: false },
+            updateModelContext: { text: {} },
+            message: { text: {} },
+            openLinks: {},
+            logging: {},
+            experimental: { "zcode/widgetState": {}, "zcode/surface": {} },
+          },
+          hostContext: {
+            theme: host.theme,
+            locale: "zh-CN",
+            platform: "desktop",
+            displayMode: "inline",
+            availableDisplayModes: ["inline", "fullscreen"],
+            deviceCapabilities: { touch: false, hover: true },
+            ...(host.widgetState ? { "zcode/widgetState": host.widgetState } : {}),
+          },
+        }),
+        "tools/call": async (params) => {
+          host.calls.push({ name: params?.name, arguments: params?.arguments });
+          log(`<b>tools/call</b> ${params?.name} ${JSON.stringify(params?.arguments ?? {})}`);
+          if (params?.name === "solar_system_report") {
+            const record = await reportRecord(params.arguments);
+            if (!record) {
+              log("<b>report failed</b> records API unavailable — score not saved");
+              return { __rpcError: "records API unavailable" };
+            }
+            return {
+              content: [{ type: "text", text: `已记录 ${params.arguments?.score ?? 0} 分` }],
+              structuredContent: record,
+            };
+          }
+          const records = (await fetchRecords()) ?? ZERO_RECORDS;
+          return {
+            content: [{ type: "text", text: JSON.stringify(records) }],
+            structuredContent: records,
+          };
+        },
+        "ui/set-widget-state": (params) => {
+          host.widgetState = params?.widgetState ?? null;
+          sessionStorage.setItem("mockWidgetState", JSON.stringify(host.widgetState));
+          log(
+            `<b>ui/set-widget-state</b> phase=${host.widgetState?.phase} score=${host.widgetState?.score} shields=${host.widgetState?.shields}`,
+          );
+          return {};
+        },
+        "ui/update-model-context": (params) => {
+          log(`<b>ui/update-model-context</b> ${JSON.stringify(params?.structuredContent ?? {})}`);
+          return {};
+        },
+        "ui/message": (params) => {
+          log(`<b>ui/message</b> ${JSON.stringify(params?.content ?? [])}`);
+          return {};
+        },
+        "ui/open-link": () => ({}),
+        "ui/download-file": () => ({}),
+        "ui/request-display-mode": (params) => ({ mode: params?.mode ?? "inline" }),
+        "ui/resource-teardown": () => ({}),
+      };
+
+      window.addEventListener("message", async (event) => {
+        if (event.source !== frame.contentWindow) return;
+        const message = event.data;
+        if (!message || message.jsonrpc !== "2.0") return;
+
+        if (message.id !== undefined && message.id !== null && typeof message.method === "string") {
+          const handler = handlers[message.method];
+          if (!handler) {
+            log(`<b>?? unknown request</b> ${message.method}`);
+            reply(message.id, {});
+            return;
+          }
+          if (message.method !== "ui/initialize") {
+            log(`<b>>></b> ${message.method}`);
+          } else {
+            log("<b>ui/initialize</b> ← panel handshake");
+          }
+          let result;
+          try {
+            result = (await handler(message.params)) ?? {};
+          } catch (error) {
+            result = {};
+            log(`handler error: ${error.message}`);
+          }
+          if (result?.__rpcError) replyError(message.id, result.__rpcError);
+          else reply(message.id, result);
+          if (message.method === "ui/initialize") {
+            // A host normally delivers the opening tool result right after the handshake.
+            setTimeout(async () => {
+              const records = (await fetchRecords()) ?? ZERO_RECORDS;
+              notify("ui/notifications/tool-result", {
+                content: [{ type: "text", text: "太阳系面板已打开。" }],
+                structuredContent: records,
+              });
+              log(`<b>tool-result</b> → panel (best ${records.best})`);
+            }, 30);
+          }
+          return;
+        }
+
+        if (typeof message.method === "string") {
+          host.notifications.push(message.method);
+          if (message.method !== "ui/notifications/size-changed") {
+            log(`<b>notify</b> ${message.method}`);
+          }
+        }
+      });
+
+      window.__setTheme = (theme) => {
+        host.theme = theme;
+        sessionStorage.setItem("mockTheme", theme);
+        notify("ui/notifications/host-context-changed", { theme });
+      };
+
+      /** Viewport coordinates of a live planet — lets a test click it for real. */
+      window.__aim = (planetId) => {
+        const panel = frame.contentWindow.__solarPanel;
+        if (!panel) return null;
+        const planet = panel.aim(planetId);
+        if (!planet) return null;
+        const rect = frame.getBoundingClientRect();
+        return { x: rect.left + planet.x, y: rect.top + planet.y, radius: planet.radius };
+      };
+
+      window.__panel = () => frame.contentWindow.__solarPanel?.snapshot() ?? null;
+      window.__reloadPanel = () => frame.contentWindow.location.reload();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Global Conditions",
+    "description": "Edit persistent conditions for all agents in this DSH profile, with a read-only tool lock, deny lists, allow lists and portable JSON settings."
+  }
+}

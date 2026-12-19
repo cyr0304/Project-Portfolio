@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Wisland｜小形象动效</title>
+<style>
+  :root{font:15px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;color:#edf0f8;background:#10131c;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(ellipse at 40% -22%,#232b40 0%,#10131c 54%);min-height:100vh}
+  main{max-width:1120px;margin:auto;padding:42px 36px 28px}
+  header{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px}
+  h1,h2,p{margin:0}
+  .brand{color:#a6b4ce;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+  h1{font-size:37px;letter-spacing:-.055em;line-height:1.16;margin:6px 0 8px}
+  .caption{color:#a6b4ce;font-size:13px}
+  .toolbar{display:flex;align-items:center;gap:4px;border:1px solid #343e55;border-radius:13px;padding:4px;background:#141923}
+  button{font:inherit;cursor:pointer}
+  .toolbar button{position:relative;border:0;border-radius:8px;background:none;color:#b6c1d6;padding:7px 12px;white-space:nowrap;font-size:13px}
+  .toolbar button:hover{color:white;background:#232e43}
+  .toolbar button[aria-pressed="true"]{color:#f1f4ff;background:#354665;box-shadow:0 1px 1px #11162266}
+  button:focus-visible{outline:2px solid #a7bfff;outline-offset:3px}
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  article{min-width:0;border:1px solid #323a50;border-radius:18px;background:radial-gradient(ellipse at 50% 35%,rgba(var(--rgb),.075),transparent 66%),#191e2a;padding:15px 17px 17px;overflow:hidden}
+  article:focus-within,article:hover{border-color:rgba(var(--rgb),.52)}
+  h2{font-size:16px;font-weight:650;letter-spacing:.025em}
+  .play-card{display:block;width:100%;border:0;background:none;border-radius:12px;color:inherit;padding:0 0 1px}
+  .play-card:hover{background:#ffffff04}
+  canvas{display:block;margin:0 auto}
+  .large{width:190px;height:104px;max-width:100%;object-fit:contain}
+  .small{width:150px;height:34px;border-radius:99px;background:linear-gradient(180deg,#171c27,#10141c);box-shadow:0 0 0 1px #485169,inset 0 1px #ffffff07}
+  .description{text-align:center;color:#a6b4ce;font-size:12px;margin-top:13px;min-height:18px}
+  .clip-status{display:none;align-items:center;gap:8px;font-size:13px;color:#c0d1ef;background:#232d42;padding:7px 14px;border:1px solid #3c4d6a;border-radius:99px;white-space:nowrap}
+  .clip-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#a8c4fa}
+  .clip main{padding-top:27px;padding-bottom:0}
+  .clip .toolbar,.clip .caption{display:none}
+  .clip .clip-status{display:inline-flex}
+  .clip h1{font-size:31px;margin-bottom:0}
+  .clip header{margin-bottom:18px}
+  @media (max-width:760px){
+    main{padding:26px 21px}
+    header{align-items:flex-start;flex-direction:column;margin-bottom:19px}
+    .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:470px){
+    main{padding:23px 14px}
+    h1{font-size:31px}
+    .tiles{grid-template-columns:1fr}
+    article{padding:13px 14px 14px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="brand">Wisland</p>
+      <h1>小形象动效</h1>
+      <p class="caption">悬停或点按任意款式。每款下方是 150 × 34 像素胶囊。</p>
+    </div>
+    <div class="toolbar" role="group" aria-label="同时演示六款">
+      <button data-mode="demo" aria-pressed="false">循环演示</button>
+      <button data-mode="idle" aria-pressed="false">待机</button>
+      <button data-mode="near" aria-pressed="false">靠近</button>
+      <button data-mode="notice" aria-pressed="false">新消息</button>
+    </div>
+    <span class="clip-status">待机</span>
+  </header>
+  <section class="tiles" aria-label="六款小形象"></section>
+</main>
+<script>
+  const white = '#f0f4ff';
+  const blue = '#add2ff';
+  const amber = '#ffd17a';
+  const violet = '#c8acf8';
+  const green = '#99eed1';
+  const pink = '#ed83b2';
+  const ink = '#1b293b';
+  const tau = Math.PI * 2;
+  const clamp = (value, low = 0, high = 1) => Math.min(high, Math.max(low, value));
+  const ease = value => value * value * (3 - 2 * value);
+  const envelope = (time, stay, end) => ease(clamp(time / .2)) * ease(clamp((end - time) / (end - stay)));
+
+  function ellipse(ctx, x, y, rx, ry, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.ellipse(x, y, Math.max(.3, rx), Math.max(.3, ry), 0, 0, tau);
+    ctx.fill();
+  }
+
+  function rect(ctx, x, y, width, height, radius, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.roundRect(x, y, width, height, Math.min(radius, height / 2));
+    ctx.fill();
+  }
+
+  function shape(ctx, points, color, width = 0) {
+    ctx.beginPath();
+    ctx.moveTo(...points[0]);
+    for (const point of points.slice(1)) ctx.lineTo(...point);
+    if (width) {
+      ctx.strokeStyle = color;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = width;
+      ctx.stroke();
+    } else {
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+  }
+
+  function curve(ctx, x, y, radius, bend, color, width = 2.8) {
+    ctx.beginPath();
+    ctx.moveTo(x - radius, y);
+    ctx.quadraticCurveTo(x, y + bend * 2, x + radius, y);
+    ctx.strokeStyle = color;
+    ctx.lineCap = 'round';
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+
+  function smile(ctx, radius, height, color = white) {
+    curve(ctx, 0, 9, radius, height, color);
+  }
+
+  function pillEyes(ctx, frame) {
+    const height = 23 * (1 - frame.blink * .85) + frame.alert * 5;
+    ctx.shadowColor = '#6fa6ef99';
+    ctx.shadowBlur = 15;
+    for (const side of [-1, 1]) {
+      if (frame.near > .55 && frame.alert < .1) {
+        curve(ctx, side * 21, -7, 8, -5, white, 4);
+      } else {
+        rect(ctx, side * 21 + frame.look * 4 - 8, -8 - height / 2, 16, height, 7.5, white);
+      }
+    }
+    ctx.shadowBlur = 0;
+    for (const side of [-1, 1]) ellipse(ctx, side * 31, 8, 7 + frame.near * 1.3, 3.5, '#b9688b');
+    if (frame.alert > .45) ellipse(ctx, 0, 11, 4, 4.5, white);
+    else smile(ctx, 6 + 3 * frame.near, 4 + frame.near * 2);
+  }
+
+  function cat(ctx, frame) {
+    for (const side of [-1, 1]) {
+      const earShift = frame.look ? Math.max(.16, side * frame.look) : 1;
+      const wiggle = Math.sin(frame.phase * 20) * frame.near * earShift;
+      const x = side * 25;
+      shape(ctx, [[x-6,-19+wiggle*2],[x+side*3,-31-wiggle*5-frame.alert*3],[x+7,-20-wiggle*2]], violet);
+      const eyeHeight = (7 + 7 * frame.alert + 5 * frame.near) * (1 - .82 * frame.blink);
+      if (frame.alert > .32 || frame.near > .3) {
+        ellipse(ctx, side * 19 + frame.look * 2, -3, 10, eyeHeight / 1.9, white);
+        rect(ctx, side * 19 - 1 + frame.look * 4, -3 - eyeHeight / 3, 2.4, eyeHeight / 1.4, 1.2, ink);
+      } else {
+        curve(ctx, side * 19, -4, 9, .7 + eyeHeight / 2, white, 3.4);
+      }
+    }
+    curve(ctx, -4, 11, 4, 4.5, violet, 2.4);
+    curve(ctx, 4, 11, 4, 4.5, violet, 2.4);
+  }
+
+  function frog(ctx, frame) {
+    for (const side of [-1, 1]) {
+      const x = side * 19;
+      const lift = frame.alert * (3.5 + Math.sin(frame.phase * 14) * 2);
+      const height = 12.3 - frame.blink * 8;
+      ellipse(ctx, x, -8 - lift, 12.3, height, green);
+      if (frame.blink < .7) {
+        ellipse(ctx, x + frame.look * 4 + side * frame.near * 1.2, -8 - lift * 1.8, 3.7, 3.7, ink);
+      }
+    }
+    const bounce = Math.sin(frame.phase * 22) * frame.alert;
+    curve(ctx, 0, 9 + bounce, 12 + frame.near * 3, 5 + frame.near * 3, green, 3.3);
+  }
+
+  function pixel(ctx, frame) {
+    const eye = frame.alert > .36 ? 16 : 13;
+    const height = frame.blink > .34 ? 3 : eye;
+    ctx.shadowColor = '#ffa334a0';
+    ctx.shadowBlur = 13;
+    for (const side of [-1, 1]) {
+      const offset = frame.near > .23 && side < 0 ? -3 : 0;
+      rect(ctx, Math.round(side * 18 - eye / 2), Math.round(-7 - height / 2 + offset), eye, height, 0, amber);
+    }
+    ctx.shadowBlur = 0;
+    if (frame.alert > .38) {
+      shape(ctx, [[0,5], [5,10], [0,15], [-5,10], [0,5]], amber, 2.4);
+    } else {
+      const stretch = frame.near > .37 ? 3 : 0;
+      rect(ctx,-11-stretch,7,5,4,0,amber);
+      rect(ctx,-6-stretch,11,12+stretch*2,4,0,amber);
+      rect(ctx,6+stretch,7,5,4,0,amber);
+    }
+  }
+
+  function owl(ctx, frame) {
+    for (const side of [-1, 1]) {
+      const x = side * 19;
+      const lift = frame.alert * 4 + frame.near * (side < 0 ? 3 : 1);
+      shape(ctx, [[x-4, -18-lift+side*1.2], [x+4, -18-lift-side*1.2]], '#a2aef4', 2.5);
+      const open = frame.alert + frame.near * (side < 0 ? .55 : .15);
+      if (open > .36) {
+        ellipse(ctx, x, -3, 8, open * 8, blue);
+        ellipse(ctx, x + 1.4 * frame.look, -3, 2.7, open * 3.4, ink);
+      } else {
+        curve(ctx, x, -2 + frame.blink, 9, 4, blue, 3.8);
+      }
+    }
+    shape(ctx, [[-5,6], [5,6], [0,14 + frame.alert * 2]], amber);
+  }
+
+  function axolotl(ctx, frame) {
+    for (const side of [-1, 1]) {
+      for (let ray = -1; ray <= 1; ray++) {
+        const sway = Math.sin(frame.phase * 21 + ray * .74 + side * .4) * (frame.near * 5 + frame.alert * 3);
+        const x = side * 28;
+        const y = 1 + ray * 5;
+        shape(ctx, [[x, y], [x + side * (7.3 + frame.alert * 3 + Math.abs(sway) * .4), y + ray * 3.4 + sway]], pink, 3.6);
+      }
+      ellipse(ctx, side * 15 + frame.look * 2, -5 - frame.alert * 3, 5.3, 8 * (1 - frame.blink * .85) + frame.near, white);
+    }
+    smile(ctx, 6.5 + frame.near * 2.2, 4.3);
+  }
+
+  const designs = [
+    { name: '微笑灯', note: '目光跟随 · 月牙笑眼', rgb: '157,190,255', draw: pillEyes },
+    { name: '紫耳猫', note: '靠近时抖耳 · 提醒时睁眼', rgb: '199,171,250', draw: cat },
+    { name: '青蛙', note: '瞳孔会转 · 提醒时向上弹', rgb: '148,238,205', draw: frog },
+    { name: '像素机', note: '跳帧眨眼 · 菱形提示', rgb: '255,197,113', draw: pixel },
+    { name: '夜猫头鹰', note: '打盹呼吸 · 提醒时睁眼', rgb: '173,210,255', draw: owl },
+    { name: '六角恐龙', note: '外鳃轻摆 · 提醒时张开', rgb: '240,145,186', draw: axolotl },
+  ];
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const controls = [...document.querySelectorAll('.toolbar button')];
+  const grid = document.querySelector('.tiles');
+  let started = performance.now();
+  let mode = reducedMotion.matches ? 'still' : 'demo';
+  let animation;
+  let clip = false;
+
+  const cards = designs.map((design, index) => {
+    const article = document.createElement('article');
+    article.style.setProperty('--rgb', design.rgb);
+    article.innerHTML = `<h2>${design.name}</h2>
+      <button class="play-card" aria-label="演示${design.name}靠近时的动效">
+        <canvas width="190" height="104" class="large" role="img" aria-label="主页小形象"></canvas>
+        <canvas width="150" height="34" class="small" role="img" aria-label="收起胶囊"></canvas>
+      </button>
+      <p class="description">${design.note}</p>`;
+    grid.append(article);
+    const button = article.querySelector('button');
+    const canvases = [...article.querySelectorAll('canvas')].map(canvas => {
+      const width = canvas.width;
+      const height = canvas.height;
+      const pixelRatio = Math.min(devicePixelRatio || 1, 3);
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      return { context: canvas.getContext('2d'), width, height, pixelRatio };
+    });
+    const card = { design, index, canvases, localStart: -Infinity, look: 0, pointer: false };
+    button.addEventListener('pointerenter', event => {
+      if (reducedMotion.matches || event.pointerType === 'touch') return;
+      card.pointer = true;
+      card.localStart = performance.now();
+    });
+    button.addEventListener('pointermove', event => {
+      const region = button.getBoundingClientRect();
+      card.look = clamp((event.clientX - region.left) / region.width * 2 - 1, -1, 1);
+    });
+    button.addEventListener('pointerleave', () => { card.pointer = false; });
+    button.addEventListener('click', () => { card.localStart = performance.now(); });
+    return card;
+  });
+
+  function syncControls() {
+    for (const control of controls) {
+      control.setAttribute('aria-pressed', String(control.dataset.mode === mode));
+      if (control.dataset.mode === 'demo') control.textContent = mode === 'demo' ? '暂停演示' : '循环演示';
+    }
+  }
+
+  function choose(next) {
+    mode = next;
+    started = performance.now();
+    for (const card of cards) {
+      card.localStart = -Infinity;
+      card.pointer = false;
+    }
+    syncControls();
+  }
+
+  for (const control of controls) {
+    control.addEventListener('click', () => choose(control.dataset.mode === 'demo' && mode === 'demo' ? 'still' : control.dataset.mode));
+  }
+  reducedMotion.addEventListener('change', event => choose(event.matches ? 'still' : 'demo'));
+
+  const phases = ['idle', 'near', 'notice'];
+  const phaseLabels = { idle: '待机', near: '鼠标靠近', notice: '新消息' };
+  function demoPhase(elapsed) {
+    const within = elapsed % 7.2;
+    const index = Math.min(2, Math.floor(within / 2.4));
+    return { mode: phases[index], phase: within - index * 2.4 };
+  }
+
+  function paint(card, frame) {
+    card.canvases.forEach(({context: ctx, width, height, pixelRatio}, index) => {
+      const mini = index === 1;
+      const miniCat = mini && card.design.draw === cat;
+      const scale = miniCat ? .49 : mini ? .58 : 1.36;
+      ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      ctx.save();
+      ctx.translate(width / 2, height / 2 + frame.bob * scale + (miniCat ? 3 : mini ? 1 : 2));
+      ctx.scale(scale, scale);
+      card.design.draw(ctx, frame);
+      ctx.restore();
+      if (mini && frame.alert > .015) {
+        ctx.globalAlpha = frame.alert;
+        ellipse(ctx, width - 16, height / 2, 2.7, 2.7, 'rgb(' + card.design.rgb + ')');
+        ctx.globalAlpha = 1;
+      }
+    });
+  }
+
+  function render(now, preset = null) {
+    const elapsed = Math.max(0, (now - started) / 1000);
+    const sequence = preset || (mode === 'demo' ? demoPhase(elapsed) : {mode, phase: elapsed});
+    for (const card of cards) {
+      const localAge = (now - card.localStart) / 1000;
+      const local = !preset && localAge < 1.75;
+      const activeMode = local ? 'near' : sequence.mode;
+      const phase = local ? localAge : sequence.phase;
+      const seconds = preset ? now / 1000 : elapsed;
+      const autonomous = activeMode === 'idle' && (mode === 'idle' || mode === 'demo' || preset);
+      const idleTime = autonomous ? seconds : 0;
+      const clock = idleTime * (card.index === 3 ? 1.33 : 1);
+      const blinkCycle = (clock + card.index * .31 + .13) % 2.4;
+      const blink = autonomous && blinkCycle < .21 ? Math.sin((blinkCycle / .21) * Math.PI) : 0;
+      const near = activeMode === 'near' ? envelope(phase, .80, 1.7) : 0;
+      const alert = activeMode === 'notice' ? envelope(phase, .58, 1.6) : 0;
+      const bob = (autonomous ? Math.sin(idleTime * tau * .85) * (card.index === 4 ? 3 : 1.8) : 0)
+        - alert * (card.index === 3 ? 1.6 : 3.3);
+      const look = (!preset && (local || card.pointer)) ? card.look : Math.sin(idleTime * 2.25) * .46;
+      paint(card, { phase, blink, near, alert, bob, look });
+    }
+    if (clip) document.querySelector('.clip-status').textContent = phaseLabels[sequence.mode];
+  }
+
+  function animate(now) {
+    render(now);
+    animation = requestAnimationFrame(animate);
+  }
+
+  syncControls();
+  render(started);
+  animation = requestAnimationFrame(animate);
+
+  window.prepareClip = () => {
+    cancelAnimationFrame(animation);
+    clip = true;
+    document.body.classList.add('clip');
+  };
+  window.renderClip = ms => render(ms, demoPhase(ms / 1000));
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c100f">
+  <meta name="description" content="用动态K线与时间轴，回看亨通光电从2026年5月开始的每一次涨跌。支持播放、倍速、月度热力图与数据导出。">
+  <title>亨通光电 · 行情时光机</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 18V6m0 12h16M7 14l4-4 4 2 5-7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 5v14m14-14L8 12l11 7Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5m-4-4a8 8 0 0 1 13-3l2 3M4 16l2 3a8 8 0 0 0 13-3"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+  </defs></svg>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="行情时光机首页"><span class="brand-icon"><svg><use href="#i-chart"/></svg></span><strong>行情时光机</strong><span class="brand-en">MARKET REPLAY</span></a>
+    <nav aria-label="主导航"><a href="#replay" class="nav-active">行情回放</a><a href="#calendar">涨跌日历</a><button class="text-button" id="aboutBtn">数据说明 <svg><use href="#i-info"/></svg></button></nav>
+    <span class="header-date"><span class="status-dot"></span><span id="headerDate">2026.10.26 数据快照</span></span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="pageTitle">
+      <div><div class="eyebrow"><span class="tiny-line"></span>A SHARE / TIME SERIES</div><h1 id="pageTitle">亨通光电 <span>600487<span class="exchange">.SH</span></span></h1><p>从五月开始，重走这段行情。<span class="intro-period" id="periodText">2026.05.01 — 2026.10.26</span></p></div>
+      <div class="intro-actions"><button class="button subtle" id="refreshBtn" aria-label="更新行情" title="更新行情"><svg><use href="#i-refresh"/></svg><span>更新行情</span></button><button class="button subtle" id="exportBtn"><svg><use href="#i-download"/></svg>导出数据</button></div>
+    </section>
+    <section class="stats" aria-label="全区间统计">
+      <article class="stat-card"><div class="stat-heading">区间累计涨跌 <span class="stat-tag">自 4/30 收盘</span></div><div class="stat-number" id="totalReturn">—</div><div class="stat-foot"><span id="baselineText">基准价 —</span><span class="mini-track" id="returnSpark"></span></div></article>
+      <article class="stat-card"><div class="stat-heading">最新价 <span class="stat-tag" id="latestStatus">盘中</span></div><div class="stat-number"><span class="currency">¥</span><span id="latestPrice">—</span><span class="stat-change" id="latestChange"></span></div><div class="stat-foot" id="latestTime">数据快照加载中</div></article>
+      <article class="stat-card"><div class="stat-heading">区间最高收盘 <svg class="stat-icon"><use href="#i-arrow"/></svg></div><div class="stat-number"><span class="currency">¥</span><span id="peakPrice">—</span></div><div class="stat-foot"><span id="peakDate">—</span><span class="foot-label">前复权</span></div></article>
+      <article class="stat-card"><div class="stat-heading">区间最大回撤 <span class="drawdown-symbol">↘</span></div><div class="stat-number down" id="maxDrawdown">—</div><div class="stat-foot" id="drawdownDate">按日收盘 / 最新价计算</div></article>
+    </section>
+    <section class="replay-layout" id="replay" aria-label="行情动态回放">
+      <div class="chart-card" id="chartCard">
+        <div class="chart-toolbar"><div class="chart-title"><span class="live-square"></span><h2>行情回放</h2><span id="chartPeriod">117 个交易日</span></div><div class="chart-options"><div class="segmented" role="group" aria-label="图表类型"><button data-chart="line" class="active" aria-pressed="true">走势</button><button data-chart="candle" aria-pressed="false">日 K</button></div><div class="segmented" role="group" aria-label="纵轴单位"><button data-metric="price" class="active" aria-pressed="true">股价</button><button data-metric="return" aria-pressed="false">涨跌幅</button></div><button class="icon-button expand" id="expandBtn" title="沉浸模式" aria-label="切换沉浸模式"><svg><use href="#i-expand"/></svg></button></div></div>
+        <div class="chart-caption"><div class="legend"><span><i class="legend-dot up-bg"></i>上涨</span><span><i class="legend-dot down-bg"></i>下跌</span><span><i class="legend-dash"></i>五月起点</span></div><label class="adjust-label"><span>价格口径</span><select id="adjustSelect" aria-label="价格复权口径"><option value="qfq">前复权</option><option value="raw">不复权</option></select></label></div>
+        <div class="chart-area" id="chartArea"><canvas id="mainChart" role="img" aria-label="亨通光电历史行情图，使用下方时间滑块选择交易日"></canvas><div class="chart-watermark" aria-hidden="true"><span id="watermarkMonth">2026 / 10</span><strong id="watermarkDay">26</strong></div><div class="chart-badge"><span class="status-dot"></span><span id="frameStatus">已暂停 · 区间全貌</span></div><div class="chart-tooltip" id="chartTooltip" hidden></div></div>
+        <div class="player"><div class="player-controls"><button id="playBtn" class="play-button" aria-label="从头播放"><svg id="playIcon"><use href="#i-play"/></svg><span id="playText">播放回顾</span></button><button class="icon-button" id="prevBtn" title="上一交易日（←）" aria-label="上一交易日"><svg><use href="#i-back"/></svg></button><button class="icon-button" id="nextBtn" title="下一交易日（→）" aria-label="下一交易日"><svg><use href="#i-next"/></svg></button><span class="player-date" id="playerDate">2026.10.26</span><div class="speed-wrap"><label for="speedSelect">倍速</label><select id="speedSelect"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div></div><div class="scrubber"><span>05.06</span><input id="timeline" type="range" min="0" max="116" value="116" step="0.01" aria-label="选择回放交易日"><span id="endDate">10.26</span></div><div class="player-meta"><span id="progressText">117 / 117 个交易日</span><span><kbd>空格</kbd> 播放 / 暂停 <span class="keyboard-extra">· <kbd>←</kbd><kbd>→</kbd> 逐日查看</span></span></div></div>
+      </div>
+      <aside class="frame-panel" aria-label="当前回放日详情"><div class="frame-top"><span class="eyebrow">CURRENT FRAME</span><span class="frame-count" id="frameCount">117 / 117</span></div><div class="frame-date" id="frameDate">2026.10.26 <span>星期一</span></div><div class="frame-price" id="framePrice">48.86</div><div class="frame-change" id="frameChange">—</div><div class="return-row"><span>自五月起累计</span><strong id="frameReturn">—</strong></div><div class="ohlc-grid"><div><span>开盘</span><strong id="frameOpen">—</strong></div><div><span>最高</span><strong id="frameHigh">—</strong></div><div><span>最低</span><strong id="frameLow">—</strong></div><div><span id="closeLabel">最新价</span><strong id="frameClose">—</strong></div><div><span>成交额</span><strong id="frameAmount">—</strong></div><div><span>换手率</span><strong id="frameTurnover">—</strong></div></div><div class="frame-note" id="frameNote">盘中快照 · 尚未收盘</div><div class="milestone-header"><h3>关键时刻</h3><span>点击跳转 ↗</span></div><div class="milestones" id="milestones"></div></aside>
+    </section>
+    <section class="calendar-section" id="calendar" aria-labelledby="calendarTitle"><div class="section-heading"><div><span class="eyebrow">EVERY DAY COUNTS</span><h2 id="calendarTitle">把涨跌，铺成日历<span>2026</span></h2><p>一格一个交易日。点击任意日期，回到那一帧。</p></div><div class="heat-legend"><span>下跌</span><i style="background:#168969"></i><i style="background:#205744"></i><i style="background:#2b3430"></i><i style="background:#66323a"></i><i style="background:#cc4d60"></i><span>上涨</span></div></div><div class="months" id="months"></div><div class="calendar-foot"><span><i class="legend-dot muted-bg"></i> 无交易 / 非区间日期 <span class="calendar-note">· 颜色按当日涨跌幅</span></span><span>红涨绿跌 · A 股惯例</span></div></section>
+    <footer><div><span class="footer-brand">HT / REPLAY</span><p id="sourceText">数据：东方财富 · 腾讯证券交叉校验</p><span id="snapshotText">快照 —</span></div><div class="footer-links"><button class="text-button" id="footerAbout">数据口径与来源 ↗</button><a href="https://www.bilibili.com/video/BV1i8ns6HEp9" target="_blank" rel="noopener noreferrer">视觉灵感 ↗</a><span>行情回顾，仅作数据展示。</span></div></footer>
+  </main>
+  <dialog id="aboutDialog"><div class="dialog-header"><span class="eyebrow">BEHIND THE NUMBERS</span><button class="icon-button" id="closeAbout" aria-label="关闭说明"><svg><use href="#i-close"/></svg></button></div><h2>每一个数字，都有出处。</h2><div class="about-content"><h3>时间与数据</h3><p id="aboutTime"></p><p>2026 年五月首个交易日为 5 月 6 日；累计涨跌幅以 4 月 30 日收盘为基准，包含五月首个交易日的涨跌。日历只展示真实交易记录，休市日不补值。</p><h3>价格与收益口径</h3><p>默认前复权，历史价格经过分红等因素调整。可切换不复权，查看当时的实际成交价格。累计涨跌幅 =（所选日价格 ÷ 4/30 基准价 − 1）× 100%；该值为价格变动，不等同于含分红再投资的总回报。最大回撤按所选口径的日收盘价及最新盘中价计算。</p><p>走势按相邻两日价格涨跌着色；K 线按收盘与开盘对比着色。日涨跌额、日涨跌幅和热力图统一采用不复权行情源的交易所口径，不随复权切换；累计涨跌按当前价格口径计算。前复权价格保留到分，与其他平台可能存在极小舍入差异。</p><h3>公开来源</h3><ul><li><a href="https://quote.eastmoney.com/sh600487.html" target="_blank" rel="noopener noreferrer">东方财富 · 亨通光电行情</a>：OHLC、成交量、成交额与换手率。</li><li><a href="https://gu.qq.com/sh600487" target="_blank" rel="noopener noreferrer">腾讯证券 · 600487</a>：初始快照中已收盘日的前复权收盘价交叉核对，最大差异 0.002 元。</li><li><a href="https://www.bilibili.com/video/BV1i8ns6HEp9" target="_blank" rel="noopener noreferrer">湾林 · CS 饰品五年大盘涨跌幅可视化</a>：黑底红绿行情、时间推进与动态数字的视觉参考。</li></ul><h3>更新与播放</h3><p>初始页面载入内置行情快照；“更新行情”从东方财富尝试拉取至当天的最新数据，可能因接口或网络限制失败。页面不会自动更新。盘中报价可能延迟，不能当作最终收盘价。播放期间，在交易日之间的数值插值仅用于动画；侧栏、导出和日历展示实际记录。</p><p>空格：播放 / 暂停；左右方向键：逐日查看；Esc：退出沉浸模式。支持手机浏览和 CSV 导出。</p></div><button class="button primary" id="gotIt">开始回看</button></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>

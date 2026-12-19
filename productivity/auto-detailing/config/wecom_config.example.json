@@ -1,0 +1,9 @@
+{
+  "purpose": "connection_diagnostics_only",
+  "host": "https://qyapi.weixin.qq.com",
+  "credentials": {"provider": "windows_dpapi", "encrypted_file": "config/private/wecom_credentials.dpapi"},
+  "status_file": "data/output/wecom_connection_status.json",
+  "timeout_seconds": 20,
+  "send_enabled": false,
+  "note": "说明文件，不保存企业ID或Secret；运行端点固定，不接受任意地址。凭据在接入企业微信.cmd本地窗口输入。"
+}

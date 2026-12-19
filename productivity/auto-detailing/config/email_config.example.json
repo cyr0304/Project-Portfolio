@@ -1,0 +1,22 @@
+{
+  "host": "imap.qq.com",
+  "port": 993,
+  "encryption": "SSL/TLS",
+  "folder": "INBOX",
+  "senders": ["dsh-sender@example.invalid"],
+  "subject_keywords": ["每日回访晨报"],
+  "allowed_extensions": [".xlsx"],
+  "filename_regex": "回访晨报-(?P<report_date>\\d{4}-\\d{2}-\\d{2})\\.xlsx",
+  "since_date": "2026-11-04",
+  "poll_interval_seconds": 86400,
+  "daily_check_time": "08:45",
+  "schedule_timezone": "Asia/Shanghai",
+  "max_candidates_per_poll": 100,
+  "max_attachment_bytes": 26214400,
+  "max_message_bytes": 52428800,
+  "timeout_seconds": 15,
+  "credentials": {
+    "provider": "windows_dpapi",
+    "encrypted_file": "config/private/imap_credentials.dpapi"
+  }
+}

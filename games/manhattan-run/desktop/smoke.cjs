@@ -1,0 +1,51 @@
+const fs=require('node:fs'),path=require('node:path');
+const {RecordStore}=require('./record-store.cjs');
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function until(fn,label,timeout=20000){const end=Date.now()+timeout;let last;while(Date.now()<end){try{last=await fn();if(last)return last;}catch{}await delay(150);}throw new Error('Timed out: '+label+'; last='+JSON.stringify(last));}
+exports.run=async({app,makeGame,openDashboard,getGame,getDashboard,store,errors,reportPath})=>{
+ const report={version:app.getVersion(),electron:process.versions.electron,checks:{},errors:[],dataDirectory:store.directory};
+ reportPath=path.resolve(reportPath||path.join(store.directory,'desktop-smoke.json'));fs.mkdirSync(path.dirname(reportPath),{recursive:true});
+ try{
+  let win=getGame();await until(()=>win.webContents.executeJavaScript(`Boolean(document.querySelector('#loading')?.hidden && document.querySelector('#records')?.dataset.recording==='on')`),'game boot and enabled recording');
+  report.checks.game=await win.webContents.executeJavaScript(`({title:document.title,canvas:document.getElementById('world').width>0,recording:document.getElementById('records').dataset.recording})`);
+  await win.webContents.executeJavaScript(`document.querySelector('[data-mode="sky"]').click();document.getElementById('start').click();true`);
+  await until(()=>win.webContents.executeJavaScript(`document.getElementById('flight-status').classList.contains('active')`),'paper wing launch',15000);
+  win.webContents.sendInputEvent({type:'keyDown',keyCode:'Up'});win.webContents.sendInputEvent({type:'keyUp',keyCode:'Up'});await delay(150);
+  report.checks.flight=await win.webContents.executeJavaScript(`({altitude:document.getElementById('altitude').textContent,active:document.getElementById('flight-status').classList.contains('active')})`);
+  fs.writeFileSync(path.join(path.dirname(reportPath),'windows-game.png'),(await win.webContents.capturePage()).toPNG());
+  await until(()=>store.history().runs[0]?.elapsed>11,'durable gameplay checkpoint',18000);
+  await win.webContents.executeJavaScript(`document.getElementById('pause').click();true`);await delay(150);
+  const atPause=Number(await win.webContents.executeJavaScript(`document.getElementById('distance').textContent`));
+  await delay(500);const afterPause=Number(await win.webContents.executeJavaScript(`document.getElementById('distance').textContent`));report.checks.pause=atPause===afterPause;
+  win.close();await until(()=>win.isDestroyed(),'game close and synchronous final snapshot');
+  const disk=new RecordStore(store.directory),saved=disk.history().runs[0];report.checks.persistence={status:saved.status,distance:saved.distance,flightSeconds:saved.counters.flightSeconds,events:disk.events(saved.id).length,closeSnapshotSaved:saved.distance>=atPause};
+  win=makeGame();await until(()=>win.webContents.executeJavaScript(`Boolean(document.querySelector('#loading')?.hidden)`),'game reopen');
+  await until(()=>win.webContents.executeJavaScript(`Boolean(globalThis.__counselQA)`),'packaged city QA bridge');
+  report.checks.city={};
+  report.checks.city.roof=await win.webContents.executeJavaScript(`(()=>{const g=__counselQA;g.scenario({progress:90,lane:2,entities:[{type:'train',lane:2,s:119}]});const s=g.step(1.9);return s.support&&s.jump===2.5&&s.health===3&&s.stats.trainBoardings===1;})()`);
+  fs.writeFileSync(path.join(path.dirname(reportPath),'windows-city-roof.png'),(await win.webContents.capturePage()).toPNG());
+  report.checks.city.traffic=await win.webContents.executeJavaScript(`(()=>{const g=__counselQA;g.scenario({progress:550,lane:1,entities:[{type:'oncoming',lane:1,s:602,velocity:-9}]});const s=g.step(2.7);return s.health===2&&s.stats.hitTypes.oncoming===1;})()`);
+  report.checks.city.escape=await win.webContents.executeJavaScript(`(()=>{const g=__counselQA;g.scenario({progress:680,lane:0,elapsed:40,pursuit:{active:true,gap:14,left:12,next:100},entities:[]});const s=g.step(12.1);return s.stats.escapes===1&&!s.pursuit.active;})()`);
+  report.checks.city.caught=await win.webContents.executeJavaScript(`(()=>{const g=__counselQA;g.scenario({progress:550,lane:1,elapsed:40,pursuit:{active:true,gap:5,left:10,next:100},entities:[{type:'accident',lane:1,s:556}]});const s=g.step(.1);return s.state==='over'&&s.stats.caught===1;})()`);
+  win.setContentSize(390,844);win.webContents.debugger.attach('1.3');
+  await win.webContents.debugger.sendCommand('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await win.webContents.debugger.sendCommand('Emulation.setTouchEmulationEnabled',{enabled:true});
+  await win.webContents.executeJavaScript(`__counselQA.scenario({progress:560,lane:1,elapsed:40,pursuit:{next:0},entities:[]});__counselQA.step(.1);true`);
+  await win.webContents.debugger.sendCommand('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:180,y:490}]});
+  await win.webContents.debugger.sendCommand('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:250,y:490}]});
+  report.checks.city.touch=await win.webContents.executeJavaScript(`__counselQA.inspect().lane===2`);
+  await win.webContents.debugger.sendCommand('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  await delay(250);fs.writeFileSync(path.join(path.dirname(reportPath),'windows-city-mobile.png'),(await win.webContents.capturePage()).toPNG());
+  await win.webContents.debugger.sendCommand('Emulation.clearDeviceMetricsOverride');win.webContents.debugger.detach();win.setContentSize(1360,880);
+  await until(()=>store.history().runs.length>=5,'city encounter records saved');
+  openDashboard();const panel=getDashboard();await until(()=>panel.webContents.executeJavaScript(`Number(document.getElementById('total-runs')?.textContent)>=1`),'records dashboard');
+  await panel.webContents.executeJavaScript(`document.querySelector('#runs-body tr').click();true`);await delay(250);
+  report.checks.dashboard=await panel.webContents.executeJavaScript(`({count:document.getElementById('total-runs').textContent,details:!document.getElementById('run-details').hidden,path:document.getElementById('storage-path').textContent})`);
+  fs.writeFileSync(path.join(path.dirname(reportPath),'windows-records.png'),(await panel.webContents.capturePage()).toPNG());
+  await panel.webContents.executeJavaScript(`document.getElementById('export-csv').click();true`);await until(()=>panel.webContents.executeJavaScript(`document.getElementById('export-status').textContent.includes('已导出')`),'CSV export');
+  const json=store.exportRecords('json'),csv=fs.readdirSync(store.exportDirectory).find(f=>f.endsWith('.csv'));const exported=JSON.parse(fs.readFileSync(json.filename,'utf8'));
+  report.checks.exports={csv:Boolean(csv&&fs.statSync(path.join(store.exportDirectory,csv)).size>100),json:exported.runs.length>=5&&exported.events.length>3,cityMetrics:exported.runs.some(r=>r.counters.trainSeconds>1)&&exported.runs.some(r=>r.counters.caught>0)&&exported.runs.some(r=>r.counters.escapes>0)};
+  report.ok=report.checks.game.canvas&&report.checks.game.recording==='on'&&report.checks.flight.active&&report.checks.flight.altitude==='高空'&&report.checks.pause&&report.checks.persistence.status==='closed'&&report.checks.persistence.flightSeconds>6&&report.checks.persistence.closeSnapshotSaved&&Object.values(report.checks.city).every(Boolean)&&report.checks.dashboard.details&&report.checks.exports.csv&&report.checks.exports.json&&report.checks.exports.cityMetrics&&errors.length===0;
+ }catch(error){report.ok=false;report.errors.push(error.stack||String(error));try{const win=getGame();report.lastUI=await win.webContents.executeJavaScript(`({loading:document.getElementById('loading')?.hidden,countdown:document.getElementById('countdown')?.textContent,distance:document.getElementById('distance')?.textContent,modal:document.getElementById('modal-title')?.textContent})`);}catch{}}
+ report.errors.push(...errors);fs.writeFileSync(reportPath,JSON.stringify(report,null,2));app.exit(report.ok?0:1);
+};

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'none'" />
+    <title>双人行星防御</title>
+    <style>
+      :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, "Microsoft YaHei", sans-serif; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; color: #eef7ff; overflow-x: hidden;
+        background:
+          radial-gradient(circle at 14% 12%, #4bc7ff 0 1px, transparent 2px),
+          radial-gradient(circle at 82% 20%, #ffd27a 0 1px, transparent 2px),
+          radial-gradient(circle at 50% 112%, #173c66 0, #071120 42%, #02050c 78%);
+        background-size: 190px 190px, 270px 270px, auto;
+      }
+      main { width: min(1040px, calc(100% - 42px)); margin: 0 auto; padding: 52px 0 44px; }
+      header { text-align: center; margin-bottom: 30px; }
+      .eyebrow { color: #68e2ff; letter-spacing: .23em; font-size: 12px; font-weight: 900; }
+      h1 { margin: 10px 0; font-size: clamp(40px, 6vw, 66px); line-height: 1; }
+      header p { margin: 0 auto; max-width: 720px; color: #a9bdd4; line-height: 1.8; }
+      .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+      .card {
+        display: flex; min-height: 408px; flex-direction: column; align-items: center; padding: 28px;
+        border: 1px solid #759bc642; border-radius: 28px; text-align: center;
+        background: linear-gradient(150deg, #192b40e8, #07101ef2 74%); box-shadow: 0 24px 90px #0009;
+        transition: transform .2s ease, border-color .2s ease;
+      }
+      .card:hover { transform: translateY(-6px); border-color: var(--accent); }
+      .avatar { width: 152px; height: 152px; padding: 5px; border-radius: 50%; object-fit: cover; background: #ffffff16; box-shadow: 0 0 0 1px #fff4, 0 0 54px var(--glow); }
+      h2 { margin: 21px 0 7px; font-size: 25px; }
+      .tag { color: var(--accent); font-size: 13px; font-weight: 900; }
+      .card p { color: #a9bdd4; line-height: 1.7; }
+      .play { margin-top: auto; width: 100%; padding: 15px; border-radius: 16px; color: #02111b; background: var(--accent); text-decoration: none; font-weight: 950; }
+      .cap { --accent: #ffb640; --glow: #ff9d426e; }
+      .panda { --accent: #69e4ff; --glow: #4edcff6e; }
+      footer { margin-top: 25px; color: #778da8; text-align: center; font-size: 13px; }
+      kbd { padding: 2px 7px; border: 1px solid #ffffff35; border-radius: 6px; background: #ffffff0c; color: #ddf8ff; }
+      @media (max-width: 760px) { main { padding-top: 30px; } .cards { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="eyebrow">SOLAR DEFENSE DUO · 0.5.0</div>
+        <h1>今天谁来当太阳？</h1>
+        <p>两个角色，共享金币布阵与危机导航；角色技能、战绩与存档各自独立。</p>
+      </header>
+      <section class="cards" aria-label="选择游戏版本">
+        <article class="card cap">
+          <img class="avatar" src="../game/assets/sun-portrait.jpg" alt="橙帽秋游版太阳头像" />
+          <h2>橙帽秋游版</h2>
+          <div class="tag">橙帽弹反 · 干饭回盾</div>
+          <p>橙帽绕太阳防御并弹开来袭小行星；连续击落会触发干饭动作，恢复护盾。</p>
+          <a class="play" href="../game/dist/solar-panel.html">选择他，开始防御</a>
+        </article>
+        <article class="card panda">
+          <img class="avatar" src="../game-panda/assets/sun-portrait.jpg" alt="熊猫镜中自拍版太阳头像" />
+          <h2>熊猫镜中自拍版</h2>
+          <div class="tag">熊猫炮台 · 相机闪光</div>
+          <p>衣服上的熊猫会化作自动开火的友军；太阳耀斑变成铺满战场的相机闪光。</p>
+          <a class="play" href="../game-panda/dist/solar-panel.html">选择他，开始防御</a>
+        </article>
+      </section>
+      <footer><kbd>Alt</kbd> + <kbd>←</kbd> 随时返回这里 · <kbd>F11</kbd> 全屏 · <kbd>Q</kbd> 智能拦截</footer>
+    </main>
+  </body>
+</html>

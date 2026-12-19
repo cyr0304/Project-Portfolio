@@ -1,0 +1,9 @@
+{
+  "name": "dsh-whale-desktop",
+  "productName": "小鲸鱼桌宠",
+  "version": "0.2.0",
+  "private": true,
+  "description": "把 dsh-whale-widget 完整挂件搬到桌面：透明、置顶、点击穿透、可拖到整张桌面任意位置。",
+  "main": "main.js",
+  "license": "MIT"
+}

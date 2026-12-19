@@ -1,0 +1,59 @@
+{
+  "name": "solar-defense-paired-edition",
+  "version": "0.5.0",
+  "private": true,
+  "author": "cyr",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "description": "Paired orange-cap and panda portrait editions of the solar defense game",
+  "scripts": {
+    "verify:pair": "node tools/verify-pair.mjs",
+    "build": "node tools/run-pair.mjs build",
+    "test": "node tools/run-pair.mjs test",
+    "desktop:dev": "electron desktop/main.cjs",
+    "desktop:dist": "node tools/build-desktop.mjs"
+  },
+  "build": {
+    "appId": "com.cyr.solarDefenseDuo",
+    "productName": "双人行星防御",
+    "asar": true,
+    "afterPack": "desktop/after-pack.cjs",
+    "directories": {
+      "output": "release",
+      "buildResources": "desktop/build"
+    },
+    "files": [
+      "desktop/**/*",
+      "game/dist/solar-panel.html",
+      "game-panda/dist/solar-panel.html",
+      "game/assets/sun-portrait.jpg",
+      "game-panda/assets/sun-portrait.jpg",
+      "package.json"
+    ],
+    "win": {
+      "icon": "desktop/build/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        { "target": "portable", "arch": ["x64"] },
+        { "target": "nsis", "arch": ["x64"] }
+      ]
+    },
+    "portable": {
+      "artifactName": "双人行星防御-${version}-${arch}-免安装版.${ext}"
+    },
+    "nsis": {
+      "artifactName": "双人行星防御-${version}-${arch}-安装包.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "双人行星防御",
+      "installerLanguages": ["zh_CN"],
+      "language": "2052"
+    }
+  },
+  "devDependencies": {
+    "electron": "44.7.2",
+    "electron-builder": "26.0.12"
+  }
+}

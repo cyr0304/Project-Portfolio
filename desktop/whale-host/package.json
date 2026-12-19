@@ -1,0 +1,27 @@
+{
+  "name": "dsh-whale-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Run the dsh-whale-widget as a transparent, always-on-top Windows desktop pet; enable/disable this plugin to start/stop it.",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "app/**",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

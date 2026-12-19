@@ -1,0 +1,26 @@
+.cp-dual-stage {
+  position:absolute; inset-inline:0; top:-75px; height:84px; z-index:22;
+  pointer-events:none; user-select:none; overflow:visible; -webkit-app-region:no-drag;
+  & .cp-rig-mascot-actor {
+    position:absolute; inset:auto auto 0 0; width:96px; height:84px; pointer-events:none;
+    cursor:grab; touch-action:none; transition:transform .22s var(--codex-prism-spring); outline:none;
+  }
+  & .cp-rig-mascot-actor::before {
+    content:""; position:absolute; left:19px; bottom:0; width:58px; height:40px; pointer-events:auto; z-index:3;
+  }
+  & .cp-rig-mascot-actor::after {
+    content:""; position:absolute; left:26px; bottom:4px; width:44px; height:9px;
+    background:radial-gradient(ellipse,var(--cp-shade),transparent 70%); z-index:0;
+  }
+  & .cp-rig-mascot-canvas { position:relative; z-index:1; width:96px; height:84px; display:block; image-rendering:pixelated; pointer-events:none; }
+  & .cp-rig-mini-pile { position:absolute; left:12px; bottom:1px; height:32px; display:none; align-items:flex-end; pointer-events:none; }
+  & .cp-rig-mini-crab-canvas { position:absolute; inset:auto auto 0 0; width:40px; height:32px; image-rendering:pixelated; transition:transform .1s linear; }
+  & :is(.cp-rig-mascot-actor,.cp-rig-mini-crab-canvas)[data-direct="1"] { transition:none!important; }
+  & .cp-flake { position:absolute; bottom:8px; height:3px; width:3px; background:#dbf6ff; box-shadow:0 0 5px #8acdfa; }
+}
+.cp-dual-stage[data-size="sm"] { scale:1 .8; transform-origin:bottom; }
+.cp-dual-stage[data-cp-mascot-sb-yield="1"] .cp-rig-mascot-actor::before { pointer-events:none; }
+.cp-dual-stage .cp-rig-habitat-prop { right:var(--cp-prop-inset,21px)!important; transition:right 220ms var(--codex-prism-spring); }
+.cp-dual-stage[data-size="sm"] :is(.cp-rig-mascot-canvas,.cp-rig-mini-crab-canvas,.cp-rig-habitat-prop) { scale:.8 1; }
+html:is([data-codex-prism-motion="off"],[data-codex-prism-motion="reduced"]) .cp-dual-stage * { animation:none!important; transition:none!important; }
+.cp-dual-stage[data-covered] {visibility:hidden;}

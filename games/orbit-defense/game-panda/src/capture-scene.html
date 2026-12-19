@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>太阳系面板 · 场景截图（仅开发用）</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #05070f;
+        overflow: hidden;
+      }
+
+      #frame {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      Dev-only screenshot harness: loads the real built panel, drives the exposed
+      `window.__solarPanel` debug handle to build a deterministic scene, then lets
+      the frame loop run so a headless browser (`--screenshot`) captures gameplay
+      instead of the start overlay.
+
+        node src/test-server.mjs 8791
+        chrome --headless=new --screenshot=out.png --window-size=1100,780 \
+               --virtual-time-budget=4200 "http://127.0.0.1:8791/src/capture-scene.html?scene=boss"
+
+      Scenes: combat (default) | boss | flare | save
+
+      The panel is loaded in an iframe and driven through its public debug handle,
+      so the captured frame is the real game, not a mock-up. The `save` scene is
+      not for pictures: it waits out the host handshake so the panel settles into
+      local-web mode, finishes a run, and reports the records API's game counter
+      in document.title so a headless browser can assert on it.
+    -->
+    <iframe id="frame" src="../dist/solar-panel.html" title="solar panel"></iframe>
+    <script>
+      const scene = new URLSearchParams(location.search).get("scene") ?? "combat";
+      const frame = document.getElementById("frame");
+
+      /** Spawn a rock at a world angle/radius so every scene is reproducible. */
+      function rock(panel, angle, distance, kind = "rock", hp) {
+        return panel.spawn(kind, { angle, distance, hp, tier: kind === "rock" ? 1 : 0 });
+      }
+
+      /** Keep the field populated while bolts destroy things. */
+      function populate(panel) {
+        const kinds = ["rock", "comet", "splitter", "rock", "armored"];
+        kinds.forEach((kind, index) => rock(panel, index * 1.25 + 0.3, 0.31 + (index % 3) * 0.05, kind));
+      }
+
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      /**
+       * End-to-end score-keeping check: one finished run must add exactly one game
+       * to the records API, even though more asteroids hit the sun afterwards.
+       */
+      async function runSaveCheck(panel) {
+        await wait(6800); // let the host handshake time out and the probe succeed
+        const before = await (await fetch("/__solar/records")).json();
+        panel.start();
+        panel.clearAsteroids();
+        panel.grant("shield", -2); // 3 → 1
+        panel.spawn("rock", { angle: 0, distance: 0.05, speed: 0 });
+        await wait(900);
+        for (let i = 0; i < 3; i += 1) {
+          panel.spawn("rock", { angle: i * 1.4, distance: 0.05, speed: 0 });
+          await wait(250);
+        }
+        // Headless virtual time drives rAF very sparsely, so give the report
+        // round-trip a generous window before reading the scoreboard back.
+        await wait(2200);
+        const after = await (await fetch("/__solar/records")).json();
+        const settled = panel.snapshot();
+        const badge = frame.contentWindow.document.getElementById("badge").textContent;
+        const note = frame.contentWindow.document.getElementById("record-note")?.textContent ?? "";
+        document.title =
+          `SAVE-CHECK badge=${badge} phase=${settled.phase} ` +
+          `games=${before.games}->${after.games} best=${after.best} note=${note} ` +
+          `frames=${settled.frames} shields=${settled.shields} asteroids=${settled.asteroids}`;
+      }
+
+      frame.addEventListener("load", () => {
+        const panel = frame.contentWindow.__solarPanel;
+        if (!panel) return;
+
+        if (scene === "save") {
+          runSaveCheck(panel);
+          return;
+        }
+
+        setTimeout(() => {
+          panel.start();
+          panel.clearAsteroids();
+          panel.grant("flare", 2);
+          // Two pandas from his shirt, orbiting and firing on their own.
+          panel.grant("panda", 2);
+          panel.setLevel(scene === "flare" ? 8 : 6);
+          populate(panel);
+          panel.dropPickup("shield", 0.19, 0.13);
+          panel.dropPickup("panda", -0.2, -0.12);
+          panel.dropPickup("slow", 0.06, -0.24);
+        }, 150);
+
+        // Continuous fire keeps bolts and explosions in the frame.
+        setInterval(() => {
+          for (const planet of panel.planets()) panel.fire(planet.id);
+          const state = frame.contentWindow.__solarPanel.snapshot();
+          if (state.asteroids < 4) populate(panel);
+          if (state.allies === 0) panel.grant("panda", 2);
+        }, 130);
+
+        if (scene === "flare") {
+          // Fire late so the camera-flash ghost is still on screen at capture.
+          setTimeout(() => {
+            populate(panel);
+            panel.grant("flare", 2);
+            panel.flare();
+          }, 4060);
+        } else {
+          // A real impact just before capture: he flinches and says something.
+          setTimeout(() => {
+            panel.grant("shield", 2);
+            panel.spawn("rock", { angle: 0.6, distance: 0.05, speed: 0 });
+          }, 4140);
+        }
+
+        if (scene === "boss") {
+          setTimeout(() => {
+            // A level-5 level-up spawns the boss, its banner and its health bar.
+            panel.setLevel(4);
+            panel.setKillsInLevel(9);
+            const bait = rock(panel, 2.1, 0.34, "rock", 1);
+            panel.damageAsteroid(bait, 1);
+          }, 3250);
+        }
+
+        // Late kills so the combo HUD and the +score floaters are still on screen.
+        setTimeout(() => {
+          for (let i = 0; i < 9; i += 1) {
+            const id = rock(panel, i * 0.7, 0.33 + (i % 2) * 0.04, "rock", 1);
+            if (id) panel.damageAsteroid(id, 1);
+          }
+          panel.grant("flare", 1);
+        }, 3500);
+      });
+    </script>
+  </body>
+</html>

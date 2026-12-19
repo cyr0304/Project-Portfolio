@@ -1,0 +1,135 @@
+/* Codex Prism — Optical surfaces. GPL-3.0-only · 2026-12-14.
+ * Palette values, caret and pixel stage adapted from RMvdesi/obsidian-prism. */
+html[data-codex-prism-enabled="1"] {
+  --cp-bg: #0e0e11;
+  --cp-side: #09090b;
+  --cp-card: #18191e;
+  --cp-ink: #f1f2f5;
+  --cp-tint: #76bdea;
+  --cp-line: rgb(225 233 255 / 9%);
+  --cp-shade: rgb(0 0 0 / 26%);
+  --cp-sheen: rgb(255 255 255 / 9%);
+  --cp-duration: 215ms;
+  --cp-radius: 18px;
+  --cp-edge: linear-gradient(100deg,#64bef2,#9690ed 43%,#d974a0 73%,#e9b65f);
+  --cp-panel: var(--cp-card);
+  --cp-bubble: color-mix(in oklab,var(--cp-tint) 16%,var(--cp-card));
+  --cp-stripe: color-mix(in srgb,var(--cp-tint) 55%,transparent);
+}
+html[data-codex-prism-skin="warm"] {
+  --cp-bg:#141413; --cp-side:#10100f; --cp-card:#201f1c;
+  --cp-ink:#f5f0e6; --cp-tint:#efb77b; --cp-line:#f2d5bb20;
+  --cp-edge:linear-gradient(90deg,#eeb884,#de9377,#c77261);
+}
+html[data-codex-prism-theme="light"] {
+  --cp-bg:#f4f7fb; --cp-side:#e8eef6; --cp-card:#fff;
+  --cp-ink:#192237; --cp-tint:#2c6ac6; --cp-line:rgb(23 48 82 / 12%);
+  --cp-shade:rgb(30 50 82 / 9%); --cp-sheen:rgb(255 255 255 / 85%);
+}
+html[data-codex-prism-skin="alabaster"] {
+  --cp-bg:#f6f4ee; --cp-side:#ebe6dc; --cp-ink:#28211c;
+  --cp-tint:#ae5529; --cp-line:#4a2d1920;
+  --cp-edge:linear-gradient(90deg,#fabe64,#e88151,#b47863);
+}
+html[data-codex-prism-skin="host"] {
+  --cp-bg: var(--codex-base-surface); --cp-card:var(--color-surface-elevated);
+  --cp-ink:var(--codex-base-ink); --cp-side:var(--codex-base-surface); --cp-tint:var(--codex-base-accent);
+}
+html[data-codex-prism-accent="cobalt"] { --cp-tint:light-dark(#215fd0,#81baff); --cp-edge:linear-gradient(100deg,#69d5ee,#488ced,#5372e5); }
+html[data-codex-prism-accent="iris"] { --cp-tint:light-dark(#7543bd,#b398fa); --cp-edge:linear-gradient(100deg,#909ff3,#b398fa,#de8bc5); }
+html[data-codex-prism-accent="amber"] { --cp-tint:light-dark(#955813,#f5bc67); --cp-edge:linear-gradient(100deg,#fbecb5,#f5bc67,#d47641); }
+html[data-codex-prism-accent="mono"] { --cp-tint:light-dark(#404755,#d8dce4); --cp-edge:linear-gradient(100deg,#8798ae,#d7dfe8,#ffffff); }
+html[data-codex-prism-motion="off"] { --cp-duration:0ms; }
+html[data-codex-prism-motion="reduced"] { --cp-duration:90ms; }
+html[data-codex-prism-enabled="1"] #root [data-composer-surface-variant] {
+  background:linear-gradient(144deg,color-mix(in srgb,var(--cp-tint) 4%,transparent),transparent 54%),var(--cp-panel)!important;
+  border-color:var(--cp-line)!important;
+  border-radius:var(--cp-radius)!important;
+  box-shadow:inset 0 0 0 1px var(--cp-line), inset 0 1px 0 var(--cp-sheen),0 3px 7px #0000000c,0 12px 32px -8px var(--cp-shade)!important;
+  transition:box-shadow var(--cp-duration) ease,border-color var(--cp-duration) ease,border-radius var(--cp-duration) ease;
+}
+html[data-codex-prism-enabled="1"] #root [data-composer-surface-variant]:focus-within {
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cp-tint) 28%,var(--cp-line)),inset 0 1px 0 var(--cp-sheen),0 10px 30px -5px var(--cp-shade),0 0 26px color-mix(in srgb,var(--cp-tint) 6%,transparent)!important;
+}
+.cp-prism-rim-cv { z-index:14; border-radius:inherit; pointer-events:none; }
+[data-codex-prism-caret-host="1"], [data-cp-stage-parent] { position:relative!important; }
+#root [contenteditable="true"][data-codex-prism-smooth-caret="1"],
+#root [contenteditable="true"][data-codex-prism-smooth-caret="1"] :not([contenteditable="false"]) {
+  caret-color:transparent!important;
+}
+/* Reserve a narrow gap for the stem on hints only. The editable paragraph
+   never moves, so the first typed glyph still starts at its normal origin. */
+#root [data-codex-prism-smooth-caret="1"] > p:is([data-placeholder],.placeholder,[data-empty-paragraph="true"]):only-child::before,
+#root [data-codex-prism-smooth-caret="1"] > p:is([data-placeholder],.placeholder,[data-empty-paragraph="true"]):only-child [data-cumberbatch] {
+  box-sizing:border-box;
+  padding-inline-start:3px;
+}
+/* The rich-text frame gives *all* direct children a two-line minimum.
+   This decoration must never contribute a second line to scrollHeight. */
+#root [data-codex-prism-caret-host] > .cp-smooth-caret {
+  min-height:0!important; min-block-size:0!important; min-width:0!important;
+  max-height:none!important; margin:0!important; padding:0!important; border:0!important;
+  box-sizing:border-box!important; line-height:0!important; user-select:none;
+}
+/* Opening a model menu blurs the editor. Keep its last line legible then too. */
+html[data-codex-prism-enabled="1"] #root [data-composer-surface-variant] [data-composer-input-layout] {
+  mask-image:none!important;
+}
+.cp-smooth-caret {
+  position:absolute; inset:0 auto auto 0; width:1.5px; border-radius:0; pointer-events:none;
+  background:var(--cp-tint); box-shadow:none; z-index:12;
+  opacity:0; visibility:hidden;
+  transition:transform 98ms cubic-bezier(.21,.73,.22,1),height 90ms ease-out;
+}
+html[data-codex-prism-motion="ultra"] .cp-smooth-caret {
+  transition:transform 138ms cubic-bezier(.22,.79,.2,1.035),height 100ms ease-out;
+}
+.cp-smooth-caret[data-codex-prism-caret-visible="1"] {
+  opacity:1; visibility:visible; animation:cp-blink 1.16s ease-in-out infinite;
+}
+.cp-smooth-caret[data-codex-prism-caret-typing="1"] {
+  animation:none;
+  background:color-mix(in srgb,var(--cp-tint) 88%,var(--cp-ink));
+}
+@keyframes cp-blink { 0%,32%,100% {opacity:1} 58%,74% {opacity:.12} }
+.cp-dual-stage {
+  position:absolute; inset-inline:0; top:-75px; height:84px; z-index:22;
+  pointer-events:none; user-select:none; overflow:visible; -webkit-app-region:no-drag;
+  & .cp-rig-mascot-actor {
+    position:absolute; inset:auto auto 0 0; width:96px; height:84px; pointer-events:none;
+    cursor:grab; touch-action:none; transition:transform .22s var(--codex-prism-spring); outline:none;
+  }
+  & .cp-rig-mascot-actor::before {
+    content:""; position:absolute; left:19px; bottom:0; width:58px; height:40px; pointer-events:auto; z-index:3;
+  }
+  & .cp-rig-mascot-actor::after {
+    content:""; position:absolute; left:26px; bottom:4px; width:44px; height:9px;
+    background:radial-gradient(ellipse,var(--cp-shade),transparent 70%); z-index:0;
+  }
+  & .cp-rig-mascot-canvas { position:relative; z-index:1; width:96px; height:84px; display:block; image-rendering:pixelated; pointer-events:none; }
+  & .cp-rig-mini-pile { position:absolute; left:12px; bottom:1px; height:32px; display:none; align-items:flex-end; pointer-events:none; }
+  & .cp-rig-mini-crab-canvas { position:absolute; inset:auto auto 0 0; width:40px; height:32px; image-rendering:pixelated; transition:transform .1s linear; }
+  & :is(.cp-rig-mascot-actor,.cp-rig-mini-crab-canvas)[data-direct="1"] { transition:none!important; }
+  & .cp-flake { position:absolute; bottom:8px; height:3px; width:3px; background:#dbf6ff; box-shadow:0 0 5px #8acdfa; }
+}
+.cp-dual-stage[data-size="sm"] { scale:1 .8; transform-origin:bottom; }
+.cp-dual-stage[data-cp-mascot-sb-yield="1"] .cp-rig-mascot-actor::before { pointer-events:none; }
+.cp-dual-stage .cp-rig-habitat-prop { right:var(--cp-prop-inset,21px)!important; transition:right 220ms var(--codex-prism-spring); }
+.cp-dual-stage[data-size="sm"] :is(.cp-rig-mascot-canvas,.cp-rig-mini-crab-canvas,.cp-rig-habitat-prop) { scale:.8 1; }
+html:is([data-codex-prism-motion="off"],[data-codex-prism-motion="reduced"]) .cp-dual-stage * { animation:none!important; transition:none!important; }
+.cp-dual-stage[data-covered] {visibility:hidden;}
+html[data-codex-prism-docked="1"] #root [data-app-shell-workspace-row] {
+  width:calc(100% - var(--codex-prism-dock-space))!important;
+  max-width:calc(100% - var(--codex-prism-dock-space))!important;
+}
+html[data-codex-prism-docked="1"] #root header[data-cp-fixed-title] {
+  right:var(--codex-prism-dock-space)!important;
+}
+
+/* Shared palette for the host UI, local canvas renderers and Shadow DOM. */
+html[data-codex-prism-enabled="1"][data-codex-prism-tint="1"] {
+  --cp-tint:var(--codex-prism-tone-1);
+  --cp-edge:linear-gradient(110deg,var(--codex-prism-tone-0),var(--cp-tint) 30%,var(--codex-prism-tone-2) 72%,var(--codex-prism-tone-3));
+}
+
+#codex-prism-mascot-host[data-cp-resting] * { animation-play-state:paused!important; }
